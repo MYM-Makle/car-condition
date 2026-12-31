@@ -133,32 +133,31 @@ h2, h3, .title { font-size: 15px; line-height: 20px; font-weight: 600; }
 .badge:not(.danger) { color: var(--accent); }
 .subtitle [aria-hidden] { opacity: .4; flex: none; }
 .tools { flex: none; }
-.vignette, .welcome-car::after {
-  content: ''; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(180deg, color-mix(in srgb,var(--bg) 45%,transparent),transparent 28%,transparent 62%,var(--bg));
-}
 main { padding: 8px 16px 0; }
 .topbar.home { padding-block:calc(var(--top) + 12px) 4px; }
 .topbar.home .tools { gap:4px; }
 .topbar.home .round { width:32px; height:32px; }
-.channels { padding:2px; color:var(--muted); }
-.channels button { padding:4px 10px; }
-.channels [aria-pressed=true] { background:var(--accent); color:var(--raised); }
+.stage-ambient:has(> main.home) { padding-bottom: calc(82px + var(--bottom)); }
 main.home { padding-top:12px; }
+@media (max-height: 833px) {
+  main.home { gap: 8px; padding-top: 8px; }
+  main.home .telemetry, main.home .parking-card { padding-block: 8px; }
+  main.home .command-grid { padding-block: 8px; row-gap: 8px; }
+}
 .stats { display:grid; grid-template-columns:repeat(4,1fr); font:500 12px/14px 'Noto Sans SC',sans-serif; color:var(--muted); }
 .stats span + span { border-left:1px solid var(--line); }
 .stats b { display:block; margin-top:4px; font:700 16px/22px 'Space Mono',monospace; color:var(--text); }
 .stats small { font:400 12px/14px 'Noto Sans SC',sans-serif; }
 .commands { gap:6px; }
-.command-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px 4px; padding:10px 8px; border-radius:20px; }
+.command-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px 4px; padding:10px 8px; border-radius:20px; }
 .command-grid button { display:flex; align-items:center; flex-direction:column; gap:4px; color:var(--muted); font:400 11px/14px 'Noto Sans SC',sans-serif; }
 .command-grid .round { height:40px; width:40px; color:var(--text); border-radius:50%; }
 .command-grid [aria-pressed=true] { color:var(--text); }
+.command-grid [aria-pressed=true] .pill { background:var(--highlight); border-color:var(--edge); }
 .parking-card { position:relative; overflow:hidden; }
 .road { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; opacity:.35; color:var(--muted); }
 .parking .chip { padding-block:6px; }
 @media(max-width:380px) {
-  .channels button { padding-inline:5px; }
   .stats b { font-size:13px; }
   .topbar.home h1 { font-size:17px; }
   .topbar.home .badge { padding-inline:4px; }
@@ -192,10 +191,13 @@ nav a[aria-current] i { font-variation-settings: 'FILL' 1; }
 .toast { bottom: calc(96px + var(--bottom)); padding: 12px 16px; z-index: 40; pointer-events: none; }
 .toast .mono-sm { margin-left: auto; flex: none; }
 
-.welcome-car { position:relative; height:calc(208px + var(--top)); }
-.welcome-car img { width:100%; height:100%; object-fit:cover; }
-.welcome-car > div { position:absolute; bottom:12px; left:16px; z-index:1; }
-.welcome-car::after { background:linear-gradient(transparent 42%,var(--bg)); }
+.welcome-car { text-align:center; padding-bottom:8px; }
+.welcome-car img {
+  display:block; width:100%; height:calc(clamp(176px, 52vw, 232px) + var(--top)); object-fit:cover;
+  -webkit-mask-image:linear-gradient(#000 50%, #000d 69%, transparent 100%);
+  mask-image:linear-gradient(#000 50%, #000d 69%, transparent 100%);
+}
+.welcome-car small { color:color-mix(in srgb,var(--text) 32%,var(--muted)); }
 .login { font-family:'Noto Sans SC',sans-serif; margin:12px 16px; }
 .field, .primary, .vehicle, .logout { display: flex; align-items: center; gap: 9px; }
 .field { border: 1px solid var(--line); background: var(--raised); border-radius: 14px; padding: 0 13px; min-height: 38px; }
@@ -253,7 +255,6 @@ input::placeholder { color: var(--muted); font-size: 14px; }
   .subtitle span:first-child:not(:last-child), .subtitle [aria-hidden] { display: none; }
   .subtitle { min-height: 24px; }
   .panel, .summary, .card { padding: 12px; }
-  .channels button { padding-inline: 3px; }
   .control { padding: 10px 8px; }
   .login .panel { padding: 10px; }
   .field { padding: 0 9px; }

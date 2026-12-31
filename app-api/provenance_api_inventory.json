@@ -1,0 +1,4836 @@
+{
+  "/api/car/control": {
+    "path": "/api/car/control",
+    "category": "远程控制与回执",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.authentication/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carAPA/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScene/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.keDaKey/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.oneButtonStartCreate/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remoteAnswer/assets/js/app.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [
+        "authCode",
+        "carId",
+        "checkNum",
+        "mobile",
+        "newPassword",
+        "newPhoneNum",
+        "password",
+        "phone",
+        "pin",
+        "tuid",
+        "type"
+      ],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/articleCollect.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/articleSearch.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/commentPage.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/discoveryDetail.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/main.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.uenjoy/uenjoy_static/js/main.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/main.js"
+      ]
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/api/car/controlAuth": {
+    "path": "/api/car/controlAuth",
+    "category": "远程控制与回执",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.authentication/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carAPA/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScene/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.keDaKey/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.oneButtonStartCreate/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remoteAnswer/assets/js/app.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [
+        "carId"
+      ],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.myinfo/myinfo_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.myinfo/myinfo_static/js/carInfo.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.myinfo/myinfo_static/js/carList.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.uenjoy/uenjoy_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/carIndex.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/carInfo.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/carList.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/liveAuth.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/signature.js"
+      ]
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/api/car/getControlInfo": {
+    "path": "/api/car/getControlInfo",
+    "category": "远程控制与回执",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.authentication/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carAPA/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScene/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.keDaKey/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.oneButtonStartCreate/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remoteAnswer/assets/js/app.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [
+        "authCode",
+        "carId",
+        "checkNum",
+        "mobile",
+        "newPassword",
+        "newPhoneNum",
+        "password",
+        "phone",
+        "pin",
+        "tuid",
+        "type"
+      ],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/articleCollect.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/articleSearch.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/commentPage.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/discoveryDetail.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/main.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.myinfo/myinfo_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.uenjoy/uenjoy_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.uenjoy/uenjoy_static/js/main.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/app.js"
+      ]
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/api/car/getControlInfoByTaskId": {
+    "path": "/api/car/getControlInfoByTaskId",
+    "category": "远程控制与回执",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [
+        "checkNum",
+        "newPhoneNum",
+        "password"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.authentication/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carAPA/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScene/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.keDaKey/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.oneButtonStartCreate/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remoteAnswer/assets/js/app.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [
+        "authCode",
+        "carId",
+        "checkNum",
+        "mobile",
+        "newPassword",
+        "newPhoneNum",
+        "password",
+        "phone",
+        "pin",
+        "tuid",
+        "type"
+      ],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/articleCollect.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/articleSearch.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/commentPage.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/discoveryDetail.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/main.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.myinfo/myinfo_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.uenjoy/uenjoy_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.uenjoy/uenjoy_static/js/main.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/app.js"
+      ]
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/api/car/getControlStatus": {
+    "path": "/api/car/getControlStatus",
+    "category": "远程控制与回执",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [
+        "authCode",
+        "mobile",
+        "password"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.authentication/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carAPA/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScene/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.keDaKey/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.oneButtonStartCreate/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remoteAnswer/assets/js/app.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [
+        "authCode",
+        "carId",
+        "checkNum",
+        "mobile",
+        "newPhoneNum",
+        "password",
+        "phone",
+        "tuid"
+      ],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/articleCollect.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/articleSearch.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/commentPage.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/discoveryDetail.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/main.js"
+      ]
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/api/car/getRemainWakeupTimes": {
+    "path": "/api/car/getRemainWakeupTimes",
+    "category": "远程控制与回执",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.authentication/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carAPA/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScene/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.keDaKey/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.oneButtonStartCreate/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remoteAnswer/assets/js/app.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [
+        "client_id",
+        "client_secret",
+        "grant_type"
+      ],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.myinfo/myinfo_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.uenjoy/uenjoy_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/app.js"
+      ]
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/api/car/wakeupTu": {
+    "path": "/api/car/wakeupTu",
+    "category": "远程控制与回执",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.authentication/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carAPA/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScene/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.keDaKey/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.oneButtonStartCreate/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remoteAnswer/assets/js/app.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.myinfo/myinfo_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.uenjoy/uenjoy_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/app.js"
+      ]
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/api/user/login": {
+    "path": "/api/user/login",
+    "category": "认证与会话",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "J_",
+        "Q_",
+        "brandCode",
+        "brandCodes",
+        "carId",
+        "checkCode",
+        "clonedRuleSet-10",
+        "coordType",
+        "enKeyId",
+        "enable",
+        "endDate",
+        "endTime",
+        "id",
+        "lang",
+        "lb",
+        "mobile",
+        "password",
+        "phone",
+        "refreshToken",
+        "ruleSet",
+        "startDate",
+        "startTime",
+        "type",
+        "unpluginName"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/dist/js/31.e11c27be546a49ca61ee.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.authentication/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carAPA/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScene/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScenePro/assets/index-02c436ef.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScenePro/assets/index-056e61c4.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScenePro/assets/index-58a690c3.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScenePro/assets/index-a091b5e4.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScenePro/assets/index-ee5b9d9f.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScenePro/assets/index-legacy-0a2d883c.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScenePro/assets/index-legacy-33162854.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScenePro/assets/index-legacy-629838c6.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScenePro/assets/index-legacy-d34ec469.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScenePro/assets/index-legacy-fe0dff1e.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.drivingTrack/assets/index-fa9667cd.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.drivingTrack/assets/index-legacy-8250f88c.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.keDaKey/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.oneButtonStartCreate/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remoteAnswer/assets/js/app.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [
+        "authCode",
+        "checkCode",
+        "mobile",
+        "password",
+        "phone",
+        "refreshToken"
+      ],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/articleCollect.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/articleSearch.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/commentPage.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/discoveryDetail.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/main.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.myinfo/myinfo_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.uenjoy/uenjoy_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.uenjoy/uenjoy_static/js/main.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/main.js"
+      ]
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [
+        "checkCode",
+        "mobile",
+        "password",
+        "phone",
+        "refreshToken"
+      ],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app-apigw/vot-api-server/api/product/getProtocolTypeByCarId": {
+    "path": "/app-apigw/vot-api-server/api/product/getProtocolTypeByCarId",
+    "category": "车况与位置",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "carId",
+        "keys",
+        "protocolType",
+        "query",
+        "type"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.authentication/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carAPA/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carList/assets/index-legacy-BKfUMUSB.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScene/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.keDaKey/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.oneButtonStartCreate/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remoteAnswer/assets/js/app.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app-apigw/vot-connect-conf-center/api/device/appGetCarConfFunc": {
+    "path": "/app-apigw/vot-connect-conf-center/api/device/appGetCarConfFunc",
+    "category": "车况与位置",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "carId",
+        "id",
+        "keys",
+        "pin",
+        "query",
+        "type"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.authentication/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carAPA/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carList/assets/index-legacy-BKfUMUSB.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScene/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.keDaKey/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.oneButtonStartCreate/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.oneButtonStartCreate/assets/js/main.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remoteAnswer/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remotePhoto/assets/index-legacy--FlHoTc0.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [
+        "carId",
+        "keys"
+      ],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app-apigw/vot-vrtm-car-condition/api/car/condition/latest/get": {
+    "path": "/app-apigw/vot-vrtm-car-condition/api/car/condition/latest/get",
+    "category": "车况与位置",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "carId",
+        "keys",
+        "protocolType",
+        "query",
+        "type"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carList/assets/index-legacy-BKfUMUSB.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.oneButtonStartCreate/assets/js/main.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.sentinelMode/assets/index-legacy-Wd1wOAmD.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.sentinelModeV2/assets/index-legacy-BPOZoxHS.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "GET"
+      ],
+      "params": [
+        "carId",
+        "keys",
+        "query",
+        "type"
+      ],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app2/api/bluetooth/auth_code": {
+    "path": "/app2/api/bluetooth/auth_code",
+    "category": "蓝牙钥匙",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [
+        "carId",
+        "token"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.authentication/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carAPA/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScene/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.keDaKey/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.oneButtonStartCreate/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remoteAnswer/assets/js/app.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [
+        "carId",
+        "token"
+      ],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.myinfo/myinfo_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.uenjoy/uenjoy_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/app.js"
+      ]
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app2/api/bluetooth/check_code": {
+    "path": "/app2/api/bluetooth/check_code",
+    "category": "蓝牙钥匙",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [
+        "carId",
+        "token"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.authentication/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carAPA/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScene/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.keDaKey/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.oneButtonStartCreate/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remoteAnswer/assets/js/app.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "carId",
+        "loginName",
+        "token"
+      ],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.myinfo/myinfo_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.uenjoy/uenjoy_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/app.js"
+      ]
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app2/api/car-report/car-energy-trend": {
+    "path": "/app2/api/car-report/car-energy-trend",
+    "category": "用车报告与轨迹",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET"
+      ],
+      "params": [],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carReport/assets/index-legacy-BxtPRW83.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carReportV2/assets/tools-legacy-EKmGwGC-.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "GET"
+      ],
+      "params": [],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app2/api/car-report/car-report-day": {
+    "path": "/app2/api/car-report/car-report-day",
+    "category": "用车报告与轨迹",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET"
+      ],
+      "params": [],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carReport/assets/index-legacy-BxtPRW83.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carReportV2/assets/tools-legacy-EKmGwGC-.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "GET"
+      ],
+      "params": [],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app2/api/car-report/car-report-month": {
+    "path": "/app2/api/car-report/car-report-month",
+    "category": "用车报告与轨迹",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET"
+      ],
+      "params": [],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carReport/assets/index-legacy-BxtPRW83.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "GET"
+      ],
+      "params": [],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app2/api/car-report/get-status": {
+    "path": "/app2/api/car-report/get-status",
+    "category": "用车报告与轨迹",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carReport/assets/index-legacy-BxtPRW83.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carReportV2/assets/tools-legacy-EKmGwGC-.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "GET"
+      ],
+      "params": [],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app2/api/car-report/getCarUseReportMonth": {
+    "path": "/app2/api/car-report/getCarUseReportMonth",
+    "category": "用车报告与轨迹",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET"
+      ],
+      "params": [],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carReportV2/assets/tools-legacy-EKmGwGC-.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "GET"
+      ],
+      "params": [],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app2/api/car-report/mileage-rank-like": {
+    "path": "/app2/api/car-report/mileage-rank-like",
+    "category": "用车报告与轨迹",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carReportV2/assets/tools-legacy-EKmGwGC-.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "GET"
+      ],
+      "params": [],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app2/api/car-report/mileage-rank-list": {
+    "path": "/app2/api/car-report/mileage-rank-list",
+    "category": "用车报告与轨迹",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carReportV2/assets/tools-legacy-EKmGwGC-.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "GET"
+      ],
+      "params": [],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app2/api/car-report/mileage-rank-my": {
+    "path": "/app2/api/car-report/mileage-rank-my",
+    "category": "用车报告与轨迹",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carReportV2/assets/tools-legacy-EKmGwGC-.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "GET"
+      ],
+      "params": [],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app2/api/car/data": {
+    "path": "/app2/api/car/data",
+    "category": "车况与位置",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "authCode",
+        "carId",
+        "keys",
+        "lang",
+        "mobile",
+        "password",
+        "protocolType",
+        "query",
+        "type"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.authentication/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carAPA/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carList/assets/index-legacy-BKfUMUSB.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScene/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.keDaKey/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.oneButtonStartCreate/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.oneButtonStartCreate/assets/js/main.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remoteAnswer/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.sentinelMode/assets/index-legacy-Wd1wOAmD.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.sentinelModeV2/assets/index-legacy-BPOZoxHS.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "access_token",
+        "authCode",
+        "carId",
+        "checkNum",
+        "city",
+        "faceCallback",
+        "fingerCallback",
+        "mobile",
+        "newPassword",
+        "newPhoneNum",
+        "password",
+        "phone",
+        "pin",
+        "pinCallback",
+        "timestamp",
+        "tuid",
+        "type"
+      ],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.myinfo/myinfo_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.uenjoy/uenjoy_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/main.js"
+      ]
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "carId",
+        "keys",
+        "query",
+        "type"
+      ],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app2/api/car/detail": {
+    "path": "/app2/api/car/detail",
+    "category": "车辆与权限",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "carId"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.authentication/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carAPA/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScene/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.keDaKey/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.oneButtonStartCreate/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remoteAnswer/assets/js/app.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "carId",
+        "deviceType",
+        "taskId",
+        "tuid",
+        "vin"
+      ],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.myinfo/myinfo_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.uenjoy/uenjoy_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/app.js"
+      ]
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "GET"
+      ],
+      "params": [],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app2/api/car/func": {
+    "path": "/app2/api/car/func",
+    "category": "车辆与权限",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET"
+      ],
+      "params": [],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.authentication/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carAPA/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScene/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.keDaKey/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.oneButtonStartCreate/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remoteAnswer/assets/js/app.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.myinfo/myinfo_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.uenjoy/uenjoy_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/app.js"
+      ]
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "GET"
+      ],
+      "params": [],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app2/api/car/func-pay": {
+    "path": "/app2/api/car/func-pay",
+    "category": "车辆与权限",
+    "official_apk": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "actionType",
+        "carId",
+        "checkId",
+        "infoTrackIds",
+        "limit",
+        "page"
+      ],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/main.js"
+      ]
+    },
+    "github_repo": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    }
+  },
+  "/app2/api/car/location": {
+    "path": "/app2/api/car/location",
+    "category": "车况与位置",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "carId",
+        "mapType"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.authentication/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carAPA/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScene/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.keDaKey/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.oneButtonStartCreate/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remoteAnswer/assets/js/app.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "actionType",
+        "carId",
+        "mapType"
+      ],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.myinfo/myinfo_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.uenjoy/uenjoy_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/app.js"
+      ]
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "GET"
+      ],
+      "params": [
+        "ErrorAutoProjectile",
+        "carId",
+        "loading",
+        "mapType",
+        "toast"
+      ],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app2/api/car/perms": {
+    "path": "/app2/api/car/perms",
+    "category": "车辆与权限",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.authentication/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carAPA/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScene/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.keDaKey/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.oneButtonStartCreate/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remoteAnswer/assets/js/app.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.myinfo/myinfo_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.uenjoy/uenjoy_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/app.js"
+      ]
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "GET"
+      ],
+      "params": [],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app2/api/control/air-tasks": {
+    "path": "/app2/api/control/air-tasks",
+    "category": "远程控制与回执",
+    "official_apk": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/app.js"
+      ]
+    },
+    "github_repo": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    }
+  },
+  "/app2/api/control/auth": {
+    "path": "/app2/api/control/auth",
+    "category": "远程控制与回执",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.authentication/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carAPA/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScene/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.keDaKey/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.oneButtonStartCreate/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remoteAnswer/assets/js/app.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.myinfo/myinfo_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.uenjoy/uenjoy_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/app.js"
+      ]
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app2/api/control/battery-heating-tasks": {
+    "path": "/app2/api/control/battery-heating-tasks",
+    "category": "远程控制与回执",
+    "official_apk": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "faceCallback",
+        "fingerCallback",
+        "pinCallback"
+      ],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/app.js"
+      ]
+    },
+    "github_repo": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    }
+  },
+  "/app2/api/control/change-pin": {
+    "path": "/app2/api/control/change-pin",
+    "category": "远程控制与回执",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [
+        "authCode",
+        "carId",
+        "newPassword",
+        "newPin",
+        "password",
+        "pin"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.authentication/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carAPA/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScene/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.keDaKey/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.oneButtonStartCreate/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remoteAnswer/assets/js/app.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [
+        "Symbol",
+        "authCode",
+        "carId",
+        "newPassword",
+        "newPin",
+        "password",
+        "pin",
+        "type"
+      ],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.myinfo/myinfo_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.uenjoy/uenjoy_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/app.js"
+      ]
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [
+        "authCode",
+        "carId",
+        "newPin",
+        "pin"
+      ],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app2/api/control/charge-tasks": {
+    "path": "/app2/api/control/charge-tasks",
+    "category": "远程控制与回执",
+    "official_apk": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "faceCallback",
+        "fingerCallback",
+        "pinCallback"
+      ],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/app.js"
+      ]
+    },
+    "github_repo": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    }
+  },
+  "/app2/api/control/check-pin": {
+    "path": "/app2/api/control/check-pin",
+    "category": "远程控制与回执",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "carId",
+        "pin",
+        "usage"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.authentication/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carAPA/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carList/assets/index-legacy-BKfUMUSB.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScene/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.keDaKey/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.oneButtonStartCreate/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remoteAnswer/assets/js/app.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "name",
+        "tid"
+      ],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.myinfo/myinfo_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.uenjoy/uenjoy_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/app.js"
+      ]
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [
+        "carId",
+        "pin",
+        "usage"
+      ],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app2/api/control/createPinVerifyCode": {
+    "path": "/app2/api/control/createPinVerifyCode",
+    "category": "远程控制与回执",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "name"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.authentication/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carAPA/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScene/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.keDaKey/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.oneButtonStartCreate/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remoteAnswer/assets/js/app.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "name",
+        "tid"
+      ],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.myinfo/myinfo_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.uenjoy/uenjoy_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/app.js"
+      ]
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app2/api/control/execute": {
+    "path": "/app2/api/control/execute",
+    "category": "远程控制与回执",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.authentication/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carAPA/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScene/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.keDaKey/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.oneButtonStartCreate/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remoteAnswer/assets/js/app.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [
+        "authCode",
+        "carId",
+        "checkNum",
+        "mobile",
+        "newPhoneNum",
+        "password",
+        "phone",
+        "tuid"
+      ],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.myinfo/myinfo_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.uenjoy/uenjoy_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/app.js"
+      ]
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app2/api/control/reset-pin": {
+    "path": "/app2/api/control/reset-pin",
+    "category": "远程控制与回执",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "carId",
+        "mobile",
+        "pin",
+        "usage"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.authentication/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carAPA/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carList/assets/index-legacy-BKfUMUSB.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScene/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.keDaKey/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.oneButtonStartCreate/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remoteAnswer/assets/js/app.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "name",
+        "tid"
+      ],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.myinfo/myinfo_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.uenjoy/uenjoy_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/app.js"
+      ]
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app2/api/control/set-pin": {
+    "path": "/app2/api/control/set-pin",
+    "category": "远程控制与回执",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "authCode",
+        "carId",
+        "mobile",
+        "newPassword",
+        "newPin",
+        "password",
+        "pin",
+        "type",
+        "usage"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.authentication/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carAPA/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carList/assets/index-legacy-BKfUMUSB.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScene/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.keDaKey/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.oneButtonStartCreate/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remoteAnswer/assets/js/app.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [
+        "authCode",
+        "carId",
+        "newPassword",
+        "newPin",
+        "password",
+        "phone",
+        "pin",
+        "tuid",
+        "type"
+      ],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.myinfo/myinfo_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.uenjoy/uenjoy_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/app.js"
+      ]
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [
+        "authCode",
+        "carId",
+        "pin",
+        "usage"
+      ],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app2/api/control/ultraVioletStatus": {
+    "path": "/app2/api/control/ultraVioletStatus",
+    "category": "远程控制与回执",
+    "official_apk": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/app.js"
+      ]
+    },
+    "github_repo": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    }
+  },
+  "/app2/api/device/check": {
+    "path": "/app2/api/device/check",
+    "category": "车辆健康",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.authentication/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carAPA/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScene/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.keDaKey/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.oneButtonStartCreate/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remoteAnswer/assets/js/app.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "client_id",
+        "refresh_token"
+      ],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.myinfo/myinfo_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.uenjoy/uenjoy_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/app.js"
+      ]
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "GET"
+      ],
+      "params": [],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app2/api/file/clear-take-photo": {
+    "path": "/app2/api/file/clear-take-photo",
+    "category": "远程媒体",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remotePhoto/assets/index-legacy--FlHoTc0.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "GET"
+      ],
+      "params": [],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app2/api/file/cloud": {
+    "path": "/app2/api/file/cloud",
+    "category": "远程媒体",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "carId"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cloudCar/assets/index-legacy-CHqVptCA.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remotePhoto/assets/index-legacy--FlHoTc0.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/app.js"
+      ]
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app2/api/file/delete": {
+    "path": "/app2/api/file/delete",
+    "category": "远程媒体",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cloudCar/assets/index-legacy-CHqVptCA.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remotePhoto/assets/index-legacy--FlHoTc0.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "thi"
+      ],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/app.js"
+      ]
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app2/api/file/download": {
+    "path": "/app2/api/file/download",
+    "category": "远程媒体",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.authentication/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carAPA/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cloudCar/assets/index-legacy-CHqVptCA.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScene/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.keDaKey/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.oneButtonStartCreate/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remoteAnswer/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remotePhoto/assets/index-legacy--FlHoTc0.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "this"
+      ],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/app.js"
+      ]
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app2/api/file/get-upload-url": {
+    "path": "/app2/api/file/get-upload-url",
+    "category": "远程媒体",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "istoken",
+        "token"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.authentication/assets/js/carInfo~liveAuth.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.authentication/assets/js/signature.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "this",
+        "token"
+      ],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.myinfo/myinfo_static/js/carInfo.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.myinfo/myinfo_static/js/carList.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/carIndex.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/carInfo.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/carList.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/liveAuth.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/signature.js"
+      ]
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "GET"
+      ],
+      "params": [],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app2/api/file/info": {
+    "path": "/app2/api/file/info",
+    "category": "远程媒体",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cloudCar/assets/index-legacy-CHqVptCA.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/app.js"
+      ]
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "GET"
+      ],
+      "params": [],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app2/api/file/number": {
+    "path": "/app2/api/file/number",
+    "category": "远程媒体",
+    "official_apk": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "this"
+      ],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/app.js"
+      ]
+    },
+    "github_repo": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    }
+  },
+  "/app2/api/file/register": {
+    "path": "/app2/api/file/register",
+    "category": "远程媒体",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cloudCar/assets/index-legacy-CHqVptCA.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "this"
+      ],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/app.js"
+      ]
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app2/api/oauth2login/token/stageOne": {
+    "path": "/app2/api/oauth2login/token/stageOne",
+    "category": "认证与会话",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "J_",
+        "Q_",
+        "brandCode",
+        "brandCodes",
+        "carId",
+        "coordType",
+        "enKeyId",
+        "enable",
+        "endDate",
+        "endTime",
+        "id",
+        "lb",
+        "mobile",
+        "password",
+        "phone",
+        "protocolCode",
+        "refreshToken",
+        "sourceName",
+        "startDate",
+        "startTime",
+        "type"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScenePro/assets/index-02c436ef.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScenePro/assets/index-056e61c4.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScenePro/assets/index-58a690c3.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScenePro/assets/index-a091b5e4.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScenePro/assets/index-ee5b9d9f.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScenePro/assets/index-legacy-0a2d883c.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScenePro/assets/index-legacy-33162854.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScenePro/assets/index-legacy-629838c6.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScenePro/assets/index-legacy-d34ec469.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScenePro/assets/index-legacy-fe0dff1e.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.drivingTrack/assets/index-fa9667cd.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.drivingTrack/assets/index-legacy-8250f88c.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [
+        "enKeyId",
+        "mobile",
+        "password",
+        "phone",
+        "refreshToken"
+      ],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app2/api/rear-bluetooth/bind-bluetooth-key": {
+    "path": "/app2/api/rear-bluetooth/bind-bluetooth-key",
+    "category": "蓝牙钥匙",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.keDaKey/assets/js/app.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/app.js"
+      ]
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app2/api/rear-bluetooth/get-bind-status": {
+    "path": "/app2/api/rear-bluetooth/get-bind-status",
+    "category": "蓝牙钥匙",
+    "official_apk": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "carId",
+        "noNeedLoading",
+        "noNeedToast",
+        "pubCode",
+        "token",
+        "vcs-app-id"
+      ],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/main.js"
+      ]
+    },
+    "github_repo": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    }
+  },
+  "/app2/api/security/key": {
+    "path": "/app2/api/security/key",
+    "category": "认证与会话",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "carId",
+        "pin",
+        "usage"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.authentication/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carAPA/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carList/assets/index-legacy-BKfUMUSB.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScene/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.keDaKey/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.oneButtonStartCreate/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remoteAnswer/assets/js/app.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "carId"
+      ],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.myinfo/myinfo_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.uenjoy/uenjoy_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/app.js"
+      ]
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "carId",
+        "pin"
+      ],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app2/api/trajectory/delete": {
+    "path": "/app2/api/trajectory/delete",
+    "category": "用车报告与轨迹",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "carId",
+        "coordType",
+        "enable",
+        "endDate",
+        "endTime",
+        "id",
+        "protocolCode",
+        "sourceName",
+        "startDate",
+        "startTime"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.drivingTrack/assets/index-fa9667cd.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.drivingTrack/assets/index-legacy-8250f88c.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "GET"
+      ],
+      "params": [
+        "carId",
+        "endDate",
+        "id",
+        "protocolCode",
+        "sourceName",
+        "startDate"
+      ],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app2/api/trajectory/detail": {
+    "path": "/app2/api/trajectory/detail",
+    "category": "用车报告与轨迹",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "carId",
+        "coordType",
+        "enKeyId",
+        "enable",
+        "endDate",
+        "endTime",
+        "id",
+        "mobile",
+        "password",
+        "phone",
+        "protocolCode",
+        "refreshToken",
+        "sourceName",
+        "startDate",
+        "startTime"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.drivingTrack/assets/index-fa9667cd.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.drivingTrack/assets/index-legacy-8250f88c.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "GET"
+      ],
+      "params": [
+        "carId",
+        "coordType",
+        "endTime",
+        "id",
+        "startTime"
+      ],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app2/api/trajectory/drive-experience": {
+    "path": "/app2/api/trajectory/drive-experience",
+    "category": "用车报告与轨迹",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET"
+      ],
+      "params": [
+        "await",
+        "carId",
+        "yield"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.drivingTrack/assets/index-fa9667cd.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.drivingTrack/assets/index-legacy-8250f88c.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "GET"
+      ],
+      "params": [
+        "carId"
+      ],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app2/api/trajectory/enable": {
+    "path": "/app2/api/trajectory/enable",
+    "category": "用车报告与轨迹",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "carId",
+        "coordType",
+        "enKeyId",
+        "enable",
+        "endDate",
+        "endTime",
+        "id",
+        "mobile",
+        "password",
+        "phone",
+        "protocolCode",
+        "refreshToken",
+        "sourceName",
+        "startDate",
+        "startTime"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.drivingTrack/assets/index-fa9667cd.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.drivingTrack/assets/index-legacy-8250f88c.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "GET"
+      ],
+      "params": [
+        "carId",
+        "coordType",
+        "id"
+      ],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app2/api/trajectory/list": {
+    "path": "/app2/api/trajectory/list",
+    "category": "用车报告与轨迹",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "carId",
+        "coordType",
+        "enKeyId",
+        "enable",
+        "endDate",
+        "endTime",
+        "id",
+        "password",
+        "phone",
+        "protocolCode",
+        "refreshToken",
+        "sourceName",
+        "startDate",
+        "startTime"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.drivingTrack/assets/index-fa9667cd.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.drivingTrack/assets/index-legacy-8250f88c.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "GET"
+      ],
+      "params": [
+        "carId",
+        "coordType",
+        "endDate",
+        "endTime",
+        "id",
+        "startDate",
+        "startTime"
+      ],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app2/api/trajectory/range-by-date": {
+    "path": "/app2/api/trajectory/range-by-date",
+    "category": "用车报告与轨迹",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "carId",
+        "coordType",
+        "enKeyId",
+        "enable",
+        "endDate",
+        "endTime",
+        "id",
+        "password",
+        "phone",
+        "protocolCode",
+        "refreshToken",
+        "sourceName",
+        "startDate",
+        "startTime"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.drivingTrack/assets/index-fa9667cd.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.drivingTrack/assets/index-legacy-8250f88c.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "GET"
+      ],
+      "params": [
+        "carId",
+        "endDate",
+        "endTime",
+        "id",
+        "startDate",
+        "startTime"
+      ],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app2/api/trajectory/status": {
+    "path": "/app2/api/trajectory/status",
+    "category": "用车报告与轨迹",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "carId",
+        "coordType",
+        "enKeyId",
+        "enable",
+        "endDate",
+        "endTime",
+        "id",
+        "mobile",
+        "password",
+        "phone",
+        "protocolCode",
+        "refreshToken",
+        "sourceName",
+        "startDate",
+        "startTime"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.drivingTrack/assets/index-fa9667cd.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.drivingTrack/assets/index-legacy-8250f88c.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [
+        "carId",
+        "enKeyId",
+        "password",
+        "phone",
+        "refreshToken"
+      ],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app2/api/user/cars": {
+    "path": "/app2/api/user/cars",
+    "category": "车辆与权限",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "brandCodes",
+        "type"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.authentication/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carAPA/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScene/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.keDaKey/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.oneButtonStartCreate/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remoteAnswer/assets/js/app.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "actionType",
+        "carId"
+      ],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.myinfo/myinfo_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.uenjoy/uenjoy_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/app.js"
+      ]
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app2/api/user/login/code": {
+    "path": "/app2/api/user/login/code",
+    "category": "认证与会话",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "J_",
+        "Q_",
+        "brandCode",
+        "brandCodes",
+        "carId",
+        "coordType",
+        "enKeyId",
+        "enable",
+        "endDate",
+        "endTime",
+        "id",
+        "lb",
+        "mobile",
+        "password",
+        "phone",
+        "refreshToken",
+        "startDate",
+        "startTime",
+        "type"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScenePro/assets/index-02c436ef.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScenePro/assets/index-056e61c4.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScenePro/assets/index-58a690c3.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScenePro/assets/index-a091b5e4.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScenePro/assets/index-ee5b9d9f.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScenePro/assets/index-legacy-0a2d883c.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScenePro/assets/index-legacy-33162854.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScenePro/assets/index-legacy-629838c6.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScenePro/assets/index-legacy-d34ec469.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScenePro/assets/index-legacy-fe0dff1e.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.drivingTrack/assets/index-fa9667cd.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.drivingTrack/assets/index-legacy-8250f88c.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [
+        "mobile"
+      ],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app2/api/v2/car/authCar": {
+    "path": "/app2/api/v2/car/authCar",
+    "category": "车辆与权限",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "carId",
+        "getTlvControl",
+        "protocolType",
+        "sharePermId",
+        "sharedPermId"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.authentication/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carAPA/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carList/assets/index-legacy-BKfUMUSB.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScene/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.keDaKey/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.oneButtonStartCreate/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remoteAnswer/assets/js/app.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "carId"
+      ],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app2/api/v2/car/delete-history-by-id": {
+    "path": "/app2/api/v2/car/delete-history-by-id",
+    "category": "车辆与权限",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "all",
+        "carId",
+        "getTlvControl",
+        "sharePermId",
+        "sharedPermId",
+        "type"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carList/assets/index-legacy-BKfUMUSB.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "GET"
+      ],
+      "params": [
+        "carId",
+        "sharePermId"
+      ],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app2/api/v2/car/detail": {
+    "path": "/app2/api/v2/car/detail",
+    "category": "车辆与权限",
+    "official_apk": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "carId",
+        "clearTimeout",
+        "setTimeout"
+      ],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.myinfo/myinfo_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.uenjoy/uenjoy_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/main.js"
+      ]
+    },
+    "github_repo": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    }
+  },
+  "/app2/api/v2/car/getSharerInfo": {
+    "path": "/app2/api/v2/car/getSharerInfo",
+    "category": "车辆与权限",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "all",
+        "carId",
+        "getTlvControl",
+        "sharePermId",
+        "sharedPermId"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.authentication/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carAPA/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carList/assets/index-legacy-BKfUMUSB.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScene/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.keDaKey/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.oneButtonStartCreate/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remoteAnswer/assets/js/app.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "carId",
+        "sharedPermId"
+      ],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app2/api/v2/car/perms": {
+    "path": "/app2/api/v2/car/perms",
+    "category": "车辆与权限",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "carId",
+        "getTlvControl",
+        "sharePermId",
+        "sharedPermId"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.authentication/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carAPA/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carList/assets/index-legacy-BKfUMUSB.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScene/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.keDaKey/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.oneButtonStartCreate/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remoteAnswer/assets/js/app.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "GET"
+      ],
+      "params": [
+        "carId",
+        "sharedPermId"
+      ],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app2/api/v2/car/users": {
+    "path": "/app2/api/v2/car/users",
+    "category": "车辆与权限",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "all",
+        "brandCode",
+        "carId",
+        "pubCode",
+        "sharePermId",
+        "sharedPermId",
+        "type"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.authentication/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carAPA/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carList/assets/index-legacy-BKfUMUSB.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScene/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.keDaKey/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.oneButtonStartCreate/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remoteAnswer/assets/js/app.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "GET"
+      ],
+      "params": [
+        "carId",
+        "type"
+      ],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app2/api/v2/car/users-history": {
+    "path": "/app2/api/v2/car/users-history",
+    "category": "车辆与权限",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "all",
+        "carId",
+        "getTlvControl",
+        "pubCode",
+        "sharePermId",
+        "sharedPermId",
+        "type"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carList/assets/index-legacy-BKfUMUSB.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [
+        "all",
+        "carId",
+        "sharePermId",
+        "sharedPermId"
+      ],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app2/api/v2/control/preset": {
+    "path": "/app2/api/v2/control/preset",
+    "category": "远程控制与回执",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [
+        "loginName",
+        "token"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.authentication/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carAPA/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScene/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.keDaKey/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.oneButtonStartCreate/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remoteAnswer/assets/js/app.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "carId",
+        "loginName",
+        "mobile",
+        "token"
+      ],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.myinfo/myinfo_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.uenjoy/uenjoy_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/app.js"
+      ]
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app2/api/v2/control/wifi-setting": {
+    "path": "/app2/api/v2/control/wifi-setting",
+    "category": "远程控制与回执",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "carId",
+        "insuranceCompany",
+        "insurancePhone"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.authentication/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carAPA/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScene/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.keDaKey/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.oneButtonStartCreate/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remoteAnswer/assets/js/app.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "authCode",
+        "carId",
+        "cerCode",
+        "cerType",
+        "insuranceCompany",
+        "insurancePhone",
+        "maintenanceId",
+        "pageIndex",
+        "pageSize",
+        "status",
+        "userPhone"
+      ],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.myinfo/myinfo_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.uenjoy/uenjoy_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/app.js"
+      ]
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "GET"
+      ],
+      "params": [
+        "carId",
+        "toast"
+      ],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app2/api/v3/car/auth-car": {
+    "path": "/app2/api/v3/car/auth-car",
+    "category": "车辆与权限",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "carId",
+        "getTlvControl",
+        "protocolType",
+        "sharedPermId"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carList/assets/index-legacy-BKfUMUSB.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [
+        "carId"
+      ],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app2/api/v3/control/change-pin": {
+    "path": "/app2/api/v3/control/change-pin",
+    "category": "远程控制与回执",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "carId",
+        "mobile",
+        "pin",
+        "usage"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carList/assets/index-legacy-BKfUMUSB.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [
+        "usage"
+      ],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app2/api/v3/user/cars-by-brand-codes": {
+    "path": "/app2/api/v3/user/cars-by-brand-codes",
+    "category": "车辆与权限",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "J_",
+        "Q_",
+        "all",
+        "brandCode",
+        "brandCodes",
+        "carId",
+        "enKeyId",
+        "hm",
+        "lb",
+        "mobile",
+        "ob",
+        "password",
+        "phone",
+        "pubCode",
+        "qv",
+        "qy",
+        "rM",
+        "refreshToken",
+        "sharedPermId",
+        "type",
+        "window"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.authentication/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carAPA/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carList/assets/index-legacy-BKfUMUSB.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScene/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScenePro/assets/index-02c436ef.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScenePro/assets/index-056e61c4.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScenePro/assets/index-58a690c3.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScenePro/assets/index-a091b5e4.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScenePro/assets/index-ee5b9d9f.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScenePro/assets/index-legacy-0a2d883c.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScenePro/assets/index-legacy-33162854.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScenePro/assets/index-legacy-629838c6.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScenePro/assets/index-legacy-d34ec469.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScenePro/assets/index-legacy-fe0dff1e.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.drivingTrack/assets/index-fa9667cd.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.drivingTrack/assets/index-legacy-8250f88c.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.keDaKey/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.oneButtonStartCreate/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remoteAnswer/assets/js/app.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "ErrorAutoProjectile",
+        "brandCode",
+        "brandCodes",
+        "enKeyId",
+        "loading",
+        "password",
+        "phone",
+        "refreshToken",
+        "toast"
+      ],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app2/api/v3/user/cars-by-brand-codes-paged": {
+    "path": "/app2/api/v3/user/cars-by-brand-codes-paged",
+    "category": "车辆与权限",
+    "official_apk": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    },
+    "third_party_apk": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "GET"
+      ],
+      "params": [
+        "brandCodes"
+      ],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app2/api/v5/control/get-pin-expiration": {
+    "path": "/app2/api/v5/control/get-pin-expiration",
+    "category": "远程控制与回执",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "carId",
+        "cmdType",
+        "mobile",
+        "usage",
+        "userToken",
+        "vin"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carList/assets/index-legacy-BKfUMUSB.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/app2/api/v5/control/set-pin-expiration": {
+    "path": "/app2/api/v5/control/set-pin-expiration",
+    "category": "远程控制与回执",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "carId",
+        "cmdType",
+        "mobile",
+        "usage",
+        "userToken",
+        "vin"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carList/assets/index-legacy-BKfUMUSB.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "GET"
+      ],
+      "params": [
+        "carId"
+      ],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/appService/btKey/bindCar": {
+    "path": "/appService/btKey/bindCar",
+    "category": "蓝牙钥匙",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "?"
+      ],
+      "params": [],
+      "sources": [
+        "yinli_3.0.1_official!assets/DevApp/static/js/app.20dbd9b1.js",
+        "yinli_3.0.1_official!assets/DevApp/static/js/app.29a5a50f.js",
+        "yinli_3.0.1_official!assets/DevApp/static/js/app.c047965a.js",
+        "yinli_3.0.1_official!assets/DevApp/static/js/app.eabe3415.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "?",
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/appService/btKey/getCheckCode": {
+    "path": "/appService/btKey/getCheckCode",
+    "category": "蓝牙钥匙",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "?"
+      ],
+      "params": [],
+      "sources": [
+        "yinli_3.0.1_official!assets/DevApp/static/js/app.20dbd9b1.js",
+        "yinli_3.0.1_official!assets/DevApp/static/js/app.29a5a50f.js",
+        "yinli_3.0.1_official!assets/DevApp/static/js/app.c047965a.js",
+        "yinli_3.0.1_official!assets/DevApp/static/js/app.eabe3415.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "?",
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/appService/btKey/getSN": {
+    "path": "/appService/btKey/getSN",
+    "category": "蓝牙钥匙",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "?"
+      ],
+      "params": [],
+      "sources": [
+        "yinli_3.0.1_official!assets/DevApp/static/js/app.20dbd9b1.js",
+        "yinli_3.0.1_official!assets/DevApp/static/js/app.29a5a50f.js",
+        "yinli_3.0.1_official!assets/DevApp/static/js/app.c047965a.js",
+        "yinli_3.0.1_official!assets/DevApp/static/js/app.eabe3415.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "?",
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/appService/btKey/syncUser": {
+    "path": "/appService/btKey/syncUser",
+    "category": "蓝牙钥匙",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "?"
+      ],
+      "params": [],
+      "sources": [
+        "yinli_3.0.1_official!assets/DevApp/static/js/app.20dbd9b1.js",
+        "yinli_3.0.1_official!assets/DevApp/static/js/app.29a5a50f.js",
+        "yinli_3.0.1_official!assets/DevApp/static/js/app.c047965a.js",
+        "yinli_3.0.1_official!assets/DevApp/static/js/app.eabe3415.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "?",
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/appserver/api/carcheck/getAllCheckItem": {
+    "path": "/appserver/api/carcheck/getAllCheckItem",
+    "category": "车辆健康",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [
+        "carId",
+        "newPassword",
+        "password"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.authentication/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carAPA/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScene/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.keDaKey/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.oneButtonStartCreate/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remoteAnswer/assets/js/app.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "authCode",
+        "carId",
+        "newPassword",
+        "password",
+        "phone"
+      ],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.myinfo/myinfo_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.uenjoy/uenjoy_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/app.js"
+      ]
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [
+        "ErrorAutoProjectile",
+        "carId",
+        "loading"
+      ],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/appserver/api/carcheck/getCheckResult": {
+    "path": "/appserver/api/carcheck/getCheckResult",
+    "category": "车辆健康",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "carId"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.authentication/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carAPA/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScene/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.keDaKey/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.oneButtonStartCreate/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remoteAnswer/assets/js/app.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [
+        "carId",
+        "loading"
+      ],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/appserver/api/cardata/getAllCarPreSettingOptions": {
+    "path": "/appserver/api/cardata/getAllCarPreSettingOptions",
+    "category": "车况与位置",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [
+        "carId",
+        "token"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.authentication/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carAPA/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScene/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.keDaKey/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.oneButtonStartCreate/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remoteAnswer/assets/js/app.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "carId",
+        "loginName",
+        "token"
+      ],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.myinfo/myinfo_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.uenjoy/uenjoy_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/app.js"
+      ]
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [
+        "carId"
+      ],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/appserver/api/cardata/getCarLocation": {
+    "path": "/appserver/api/cardata/getCarLocation",
+    "category": "车况与位置",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "actionType",
+        "carId",
+        "getCarId",
+        "mapType"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.authentication/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carAPA/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScene/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.keDaKey/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.oneButtonStartCreate/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remoteAnswer/assets/js/app.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "actionType",
+        "carId",
+        "deviceType",
+        "mapType",
+        "vin"
+      ],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.myinfo/myinfo_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.uenjoy/uenjoy_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/main.js"
+      ]
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [
+        "ErrorAutoProjectile",
+        "carId",
+        "loading",
+        "mapType",
+        "toast"
+      ],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/appserver/api/cardata/getRankPercentByMileage": {
+    "path": "/appserver/api/cardata/getRankPercentByMileage",
+    "category": "车况与位置",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [
+        "authcode",
+        "carId",
+        "carid",
+        "cityid",
+        "histroyDate",
+        "mileage",
+        "routerPermittion"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.authentication/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carAPA/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScene/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.keDaKey/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.oneButtonStartCreate/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remoteAnswer/assets/js/app.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [
+        "authcode",
+        "carId",
+        "carid",
+        "cityid",
+        "enginenumber",
+        "framenumber",
+        "histroyDate",
+        "mileage",
+        "platenum",
+        "routerPermittion"
+      ],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.myinfo/myinfo_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.uenjoy/uenjoy_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/app.js"
+      ]
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [
+        "ErrorAutoProjectile",
+        "histroyDate",
+        "mileage"
+      ],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/appserver/api/cardata/historyTrackByPagger": {
+    "path": "/appserver/api/cardata/historyTrackByPagger",
+    "category": "车况与位置",
+    "official_apk": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "carId",
+        "endDate",
+        "pageIndex",
+        "pageSize",
+        "startDate",
+        "window"
+      ],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/app.js"
+      ]
+    },
+    "github_repo": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    }
+  },
+  "/appserver/api/cardata/historyTrackDetail": {
+    "path": "/appserver/api/cardata/historyTrackDetail",
+    "category": "车况与位置",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.authentication/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carAPA/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScene/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.keDaKey/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.oneButtonStartCreate/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remoteAnswer/assets/js/app.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "carId",
+        "checkId",
+        "endDate",
+        "id",
+        "pageIndex",
+        "pageSize",
+        "startDate"
+      ],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.myinfo/myinfo_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.uenjoy/uenjoy_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/main.js"
+      ]
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/appserver/api/cardata/historyTrackFromDayTableByDate": {
+    "path": "/appserver/api/cardata/historyTrackFromDayTableByDate",
+    "category": "车况与位置",
+    "official_apk": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "carId",
+        "endDate",
+        "id",
+        "pageIndex",
+        "pageSize",
+        "startDate"
+      ],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/main.js"
+      ]
+    },
+    "github_repo": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    }
+  },
+  "/appserver/api/cardata/setAllCarPreSettingOptions": {
+    "path": "/appserver/api/cardata/setAllCarPreSettingOptions",
+    "category": "车况与位置",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [
+        "token"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.authentication/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carAPA/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScene/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.keDaKey/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.oneButtonStartCreate/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remoteAnswer/assets/js/app.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/appserver/api/file/deleteByUserIdAndCarId": {
+    "path": "/appserver/api/file/deleteByUserIdAndCarId",
+    "category": "远程媒体",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "carId"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remotePhoto/assets/index-legacy--FlHoTc0.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/app.js"
+      ]
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/appserver/api/file/getMediaFilesByTaskId": {
+    "path": "/appserver/api/file/getMediaFilesByTaskId",
+    "category": "远程媒体",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "carId"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.authentication/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carAPA/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScene/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.keDaKey/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.oneButtonStartCreate/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remoteAnswer/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remotePhoto/assets/index-legacy--FlHoTc0.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "access_token",
+        "activityId",
+        "carId",
+        "city",
+        "timestamp"
+      ],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.myinfo/myinfo_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.uenjoy/uenjoy_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/app.js"
+      ]
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/appserver/api/file/getMediaFilesByUserIdAndCarId": {
+    "path": "/appserver/api/file/getMediaFilesByUserIdAndCarId",
+    "category": "远程媒体",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "carId"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.authentication/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carAPA/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScene/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.keDaKey/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.oneButtonStartCreate/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remoteAnswer/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remotePhoto/assets/index-legacy--FlHoTc0.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "access_token",
+        "activityId",
+        "carId",
+        "city",
+        "timestamp"
+      ],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.myinfo/myinfo_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.uenjoy/uenjoy_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/app.js"
+      ]
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/appserver/api/file/removeFileByRecordIds": {
+    "path": "/appserver/api/file/removeFileByRecordIds",
+    "category": "远程媒体",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "access_token",
+        "carId",
+        "city",
+        "timestamp"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.authentication/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carAPA/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScene/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.keDaKey/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.oneButtonStartCreate/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remoteAnswer/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remotePhoto/assets/index-legacy--FlHoTc0.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "access_token",
+        "city",
+        "timestamp"
+      ],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.myinfo/myinfo_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.uenjoy/uenjoy_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/app.js"
+      ]
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/appserver/api/sms/createMsgVerifyCode": {
+    "path": "/appserver/api/sms/createMsgVerifyCode",
+    "category": "认证与会话",
+    "official_apk": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "authType",
+        "carId",
+        "effectiveTime",
+        "expirationTime",
+        "goodsId",
+        "limit",
+        "limitCounts",
+        "page",
+        "pin",
+        "point",
+        "productId",
+        "sharePhone",
+        "token",
+        "vin"
+      ],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/main.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.myinfo/myinfo_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.uenjoy/uenjoy_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.uenjoy/uenjoy_static/js/main.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/app.js"
+      ]
+    },
+    "github_repo": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    }
+  },
+  "/appserver/api/sms/getImageCode": {
+    "path": "/appserver/api/sms/getImageCode",
+    "category": "认证与会话",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "loginName"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.authentication/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carAPA/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScene/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.keDaKey/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.oneButtonStartCreate/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remoteAnswer/assets/js/app.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "authCode",
+        "authcode",
+        "carId",
+        "goodsId",
+        "imgPath",
+        "loginName",
+        "mobile",
+        "orderId",
+        "password",
+        "token",
+        "username"
+      ],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/main.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.myinfo/myinfo_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.myinfo/myinfo_static/js/carInfo.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.myinfo/myinfo_static/js/carList.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.uenjoy/uenjoy_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/carIndex.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/carInfo.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/carList.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/liveAuth.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/signature.js"
+      ]
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [
+        "ErrorAutoProjectile"
+      ],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/appserver/api/sms/sendVerifyCodeTemp": {
+    "path": "/appserver/api/sms/sendVerifyCodeTemp",
+    "category": "认证与会话",
+    "official_apk": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "authType",
+        "carId",
+        "effectiveTime",
+        "expirationTime",
+        "goodsId",
+        "limit",
+        "limitCounts",
+        "page",
+        "pin",
+        "point",
+        "productId",
+        "sharePhone",
+        "token",
+        "vin"
+      ],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/main.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.myinfo/myinfo_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.uenjoy/uenjoy_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.uenjoy/uenjoy_static/js/main.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/app.js"
+      ]
+    },
+    "github_repo": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    }
+  },
+  "/appserver/api/sms/sendVerifyCodeWithImage": {
+    "path": "/appserver/api/sms/sendVerifyCodeWithImage",
+    "category": "认证与会话",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [
+        "appCode",
+        "checkNum",
+        "imageCode",
+        "imageId",
+        "mobile",
+        "newPhoneNum",
+        "password",
+        "token",
+        "usage"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.authentication/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carAPA/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScene/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.keDaKey/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.oneButtonStartCreate/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remoteAnswer/assets/js/app.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [
+        "authCode",
+        "authcode",
+        "checkNum",
+        "imageCode",
+        "imageId",
+        "imgPath",
+        "mobile",
+        "newPhoneNum",
+        "password",
+        "qrcodeId",
+        "token",
+        "usage",
+        "username"
+      ],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.myinfo/myinfo_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.uenjoy/uenjoy_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/app.js"
+      ]
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [
+        "ErrorAutoProjectile",
+        "imageCode",
+        "imageId",
+        "mobile",
+        "usage"
+      ],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/appserver/api/user/checkPhone": {
+    "path": "/appserver/api/user/checkPhone",
+    "category": "认证与会话",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [
+        "authCode",
+        "mobile"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.authentication/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carAPA/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScene/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.keDaKey/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.oneButtonStartCreate/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remoteAnswer/assets/js/app.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "authCode",
+        "authcode",
+        "imgPath",
+        "loginName",
+        "mobile",
+        "password",
+        "username"
+      ],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/main.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.myinfo/myinfo_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.uenjoy/uenjoy_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/app.js"
+      ]
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [
+        "loading",
+        "mobile",
+        "toast"
+      ],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/appserver/api/user/getUserInfoByToken": {
+    "path": "/appserver/api/user/getUserInfoByToken",
+    "category": "认证与会话",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "?"
+      ],
+      "params": [
+        "carId",
+        "isNev",
+        "orderNo",
+        "token"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/DevApp/static/js/app.20dbd9b1.js",
+        "yinli_3.0.1_official!assets/DevApp/static/js/app.29a5a50f.js",
+        "yinli_3.0.1_official!assets/DevApp/static/js/app.c047965a.js",
+        "yinli_3.0.1_official!assets/DevApp/static/js/app.eabe3415.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": false,
+      "methods": [],
+      "params": [],
+      "sources": []
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "?",
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/cac/api/v1/oauth2/refresh_token": {
+    "path": "/cac/api/v1/oauth2/refresh_token",
+    "category": "认证与会话",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "?",
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "client_id",
+        "refresh_token",
+        "window"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/DevApp/static/js/app.20dbd9b1.js",
+        "yinli_3.0.1_official!assets/DevApp/static/js/app.29a5a50f.js",
+        "yinli_3.0.1_official!assets/DevApp/static/js/app.c047965a.js",
+        "yinli_3.0.1_official!assets/DevApp/static/js/app.eabe3415.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.authentication/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carAPA/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScene/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.keDaKey/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.oneButtonStartCreate/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remoteAnswer/assets/js/app.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "client_id",
+        "refresh_token"
+      ],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.myinfo/myinfo_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.uenjoy/uenjoy_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/app.js"
+      ]
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "?",
+        "GET",
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/dg/app/api/check/details": {
+    "path": "/dg/app/api/check/details",
+    "category": "车辆健康",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [
+        "carId",
+        "checkId"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cartestNew/assets/index-legacy-DHx5VXod.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "actionType",
+        "carId",
+        "checkId",
+        "id",
+        "limit",
+        "page"
+      ],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/main.js"
+      ]
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [
+        "carId",
+        "checkId"
+      ],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/dg/app/api/check/list": {
+    "path": "/dg/app/api/check/list",
+    "category": "车辆健康",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [
+        "carId",
+        "checkId"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cartestNew/assets/index-legacy-DHx5VXod.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "actionType",
+        "carId",
+        "checkId",
+        "id"
+      ],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/main.js"
+      ]
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [
+        "carId",
+        "checkId"
+      ],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/dg/app/api/check/pressure-health": {
+    "path": "/dg/app/api/check/pressure-health",
+    "category": "车辆健康",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.authentication/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carAPA/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScene/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.keDaKey/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.oneButtonStartCreate/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remoteAnswer/assets/js/app.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "name"
+      ],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.myinfo/myinfo_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.uenjoy/uenjoy_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/app.js"
+      ]
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "GET"
+      ],
+      "params": [],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  },
+  "/dg/app/api/check/result": {
+    "path": "/dg/app/api/check/result",
+    "category": "车辆健康",
+    "official_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "brandCodes",
+        "carId"
+      ],
+      "sources": [
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.authentication/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.carAPA/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.cubeScene/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.keDaKey/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.oneButtonStartCreate/assets/js/app.js",
+        "yinli_3.0.1_official!assets/zhixing/micro.cn.com.uni.remoteAnswer/assets/js/app.js"
+      ]
+    },
+    "third_party_apk": {
+      "present": true,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "params": [
+        "access_token",
+        "carId",
+        "city",
+        "newPassword",
+        "password",
+        "timestamp"
+      ],
+      "sources": [
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.discovery/discovery_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.myinfo/myinfo_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.uenjoy/uenjoy_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/app.js",
+        "third_party_base/origin.apk!assets/app.zip!cn.com.incall.zhixing/zhixing_static/js/main.js"
+      ]
+    },
+    "github_repo": {
+      "present": true,
+      "methods": [
+        "POST"
+      ],
+      "params": [
+        "carId",
+        "loading"
+      ],
+      "sources": [
+        "GitHub api_catalog.json / api_inventory.json"
+      ]
+    }
+  }
+}

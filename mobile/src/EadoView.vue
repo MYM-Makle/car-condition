@@ -5,9 +5,9 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { Reflector } from 'three/addons/objects/Reflector.js'
 import type { Condition } from './changan.ts'
 
-const props = defineProps<{ car: Partial<Condition>; plate?: string; slit?:boolean; inside: boolean; pose: number[]; flash: number; hazards: boolean; lockFlash: number; seat: number; fragrance: boolean }>()
+const props = defineProps<{ car: Partial<Condition>; plate?: string; slit?:boolean; inside: boolean; pose: number[]; flash: number; hazards: boolean; lockFlash: number }>()
 type Hotspot = { key: 'windows' | 'sunroof' | 'trunk'; left: number; top: number }
-const emit = defineEmits<{ ready: []; failed: []; rotate: []; hotspots: [Hotspot[]]; part: ['doors' | 'trunk' | 'sunroof' | 'hood', number?] }>()
+const emit = defineEmits<{ ready: []; failed: []; rotate: []; cabinPoints: [{key:number; left:number; top:number}[]]; hotspots: [Hotspot[]]; part: ['doors' | 'trunk' | 'sunroof' | 'hood', number?] }>()
 const anchors = new Map<string, T.Object3D>()
 const projected = new T.Vector3()
 const canvas = ref<HTMLCanvasElement>()
@@ -22,7 +22,10 @@ const parts = new Map<string, T.AnimationAction>()
 const intensity = { beam: 0, tail: 0, amber: 0 }
 const halos: { lamp: T.Sprite; normal: T.Vector3; type: keyof typeof intensity }[] = []
 const interior = new T.Scene()
-const climateLights: T.Sprite[] = []
+let climateLight: T.Sprite
+const radians = Math.PI / 180
+const cabinAnchors = [[-3,-7],[-37,-12],[0,58],[0,22],[0,-25],[180,-6]].map(([yaw,pitch]) =>
+  new T.Vector3(-Math.cos(yaw*radians), Math.tan(pitch*radians), -Math.sin(yaw*radians)).multiplyScalar(4))
 let renderer: T.WebGLRenderer | undefined
 let observer: ResizeObserver | undefined
 let lighting: T.WebGLRenderTarget | undefined
@@ -33,7 +36,6 @@ const headlights = { trigger: 0, next: 0, steps: 0, on: false, repeat: false }
 const indicators = { ...headlights }
 let dragging = false, moved = false, x = 0, y = 0
 let shown = false
-const radians = Math.PI / 180
 
 function animate() {
   if (frame || !mixer || !canvas.value || !canvas.value.clientWidth) return
@@ -48,7 +50,7 @@ function aim(reset: boolean) {
   animate()
 }
 watch(() => props.pose, (_, previous) => aim(previous.length !== props.pose.length))
-watch(() => [props.car, props.slit, props.flash, props.hazards, props.lockFlash, props.seat, props.fragrance], animate)
+watch(() => [props.car, props.slit, props.flash, props.hazards, props.lockFlash], animate)
 
 // 每次渲染至多推进一次亮灭，避免低帧率下跳过整次闪烁。
 function blink(light: typeof headlights, trigger: number, pulses: number, interval: number, now: number, repeat = false) {
@@ -102,8 +104,6 @@ function drawParts(dt: number, now: number) {
   intensity.amber = yellow ? .87 : 0
   materials.get('Dashboard')?.emissive.setRGB(0, c.engine ? .39 : 0, c.engine ? .85 : 0)
   materials.get('Vents')?.emissive.setRGB(0, c.ac ? .65 : 0, c.ac ? 1 : 0)
-  materials.get('DriverHeat')?.emissive.setRGB(props.seat * .52, props.seat * .08, 0)
-  materials.get('Aroma')?.emissive.setRGB(props.fragrance ? .63 : 0, 0, props.fragrance ? .95 : 0)
   return moving
 }
 
@@ -121,9 +121,7 @@ function render(now: number) {
     camera.position.set(0,0,0)
     camera.lookAt(-Math.cos(a)*Math.cos(b),Math.sin(b),-Math.sin(a)*Math.cos(b))
     camera.fov = orbit.z
-    climateLights[0].material.opacity = props.car.ac ? .55 : 0
-    climateLights[1].material.opacity = .27 * props.seat
-    climateLights[2].material.opacity = props.fragrance ? .52 : 0
+    climateLight.material.opacity = props.car.ac ? .55 : 0
   } else {
     const distance = 10 + (5.8 + 17 * Math.sin(a)**4) * Math.cos(2*a)**4
     const spread = Math.max(...sides.map(side => parts.get('Door'+side)!.time))
@@ -148,9 +146,20 @@ function render(now: number) {
     camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert()
   }
   renderer.render(props.inside ? interior : scene, camera)
-  if (!props.inside) {
+  const { clientWidth, clientHeight } = canvas.value
+  if (props.inside) {
+    const points = []
+    for (const [key,anchor] of cabinAnchors.entries()) {
+      projected.copy(anchor).project(camera)
+      if (Math.abs(projected.z) > 1) continue
+      const left = (1 + projected.x) * clientWidth / 2
+      const top = (1 - projected.y) * clientHeight / 2
+      if (left < 16 || left > clientWidth-16 || top < 16 || top > clientHeight-40 || (top < 50 && left < 170)) continue
+      points.push({ key:key===5 ? 3 : key, left, top })
+    }
+    emit('cabinPoints', points)
+  } else {
     const points: Hotspot[] = []
-    const { clientWidth, clientHeight } = canvas.value
     const side = camera.position.z >= 0 ? 'L' : 'R'
     for (const [key, name] of [['sunroof','Sunroof'], ['windows','WindowFront'+side], ['trunk','Trunk']] as const) {
       const anchor = anchors.get(name)
@@ -170,23 +179,26 @@ function render(now: number) {
 
 function pointerDown(e: PointerEvent) {
   if (!e.isPrimary || !canvas.value) return
-  canvas.value.setPointerCapture(e.pointerId)
+  if (e.currentTarget === canvas.value) canvas.value.setPointerCapture(e.pointerId)
   dragging = true
   moved = false
   x = e.clientX
   y = e.clientY
 }
 function drag(e: PointerEvent) {
-  if (!dragging || !e.isPrimary) return
+  if (!dragging || !e.isPrimary || !e.buttons) return
   const dx = e.clientX-x, dy = e.clientY-y
   if (!moved && Math.hypot(dx,dy) < 4) return
-  if (!moved) emit('rotate')
+  if (!moved) {
+    canvas.value?.setPointerCapture(e.pointerId)
+    emit('rotate')
+  }
   moved = true
   x = e.clientX
   y = e.clientY
   if (props.inside) {
-    orbit.x -= dx * .24
-    orbit.y = T.MathUtils.clamp(orbit.y + dy * .21,-62,72)
+    orbit.x -= dx * 180 / (canvas.value?.clientWidth || 390)
+    orbit.y = T.MathUtils.clamp(orbit.y + dy * .36,-82,82)
   } else {
     orbit.x += dx * .52
     orbit.y = T.MathUtils.clamp(orbit.y + dy * .24, 3, 68)
@@ -194,6 +206,7 @@ function drag(e: PointerEvent) {
   target.copy(orbit)
   animate()
 }
+defineExpose({ pointerDown, drag, pointerUp })
 function pointerUp(e: PointerEvent) {
   if (!dragging || !e.isPrimary) return
   dragging = false
@@ -354,13 +367,10 @@ onMounted(async () => {
       halos.push({lamp, type, normal:new T.Vector3(x,.23,side === 'L' ? z : -z).normalize()})
       model.scene.getObjectByName(name+side)!.add(lamp)
     }
-    for(const [lon, lat, color] of [[0,-16,0x38cffa],[-62,-45,0xff7b29],[6,-24,0xbf67ff]]) {
-      const light = new T.Sprite(new T.SpriteMaterial({map:glow, color, blending:T.AdditiveBlending, depthWrite:false}))
-      light.position.set(-4*Math.cos(lon*radians),4*Math.tan(lat*radians),-4*Math.sin(lon*radians))
-      light.scale.set(4,2,1)
-      climateLights.push(light)
-      interior.add(light)
-    }
+    climateLight = new T.Sprite(new T.SpriteMaterial({map:glow, color:0x38cffa, blending:T.AdditiveBlending, depthWrite:false}))
+    climateLight.position.copy(cabinAnchors[4])
+    climateLight.scale.set(4,2,1)
+    interior.add(climateLight)
     const shade = new T.MeshBasicMaterial({map:glow,color:0,transparent:true,depthWrite:false})
     for (const pos of [-1.39, 1.31]) for (const side of [-1,1]) {
       const contact = new T.Mesh(new T.PlaneGeometry(1.4, .65), shade)

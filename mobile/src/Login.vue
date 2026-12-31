@@ -7,6 +7,7 @@ import { ArrowRight, Eye, EyeOff } from '@lucide/vue'
 import { ApiError, login, loginKey, sendCode, vehicleSession, type LoginKey } from './changan.ts'
 import { api, gateway, type Account, type WebSession } from './client.ts'
 import OfficialApp from './OfficialApp.vue'
+import { bindPinOwner } from './windowPin.ts'
 
 const props = defineProps<{ notice: string; demo: boolean }>()
 const emit = defineEmits<{ signedIn: [Account] }>()
@@ -31,8 +32,8 @@ watch(() => route.name, () => {
   sent.value = reveal.value = false
 })
 
-async function encryptLogin() {
-  const key = gateway ? await api<LoginKey>('auth/login-key',{mobile:mobile.value}) : await loginKey(mobile.value)
+async function encryptLogin(deviceId: string) {
+  const key = gateway ? await api<LoginKey>('auth/login-key',{mobile:mobile.value}) : await loginKey(mobile.value,deviceId)
   try {
     const { JSEncrypt } = await import('jsencrypt')
     const rsa = new JSEncrypt()
@@ -93,18 +94,23 @@ async function submit(mode: 'sms' | 'login') {
       codeInput.value?.focus()
     } else {
       reveal.value = false
-      const encrypted = byPassword.value ? await encryptLogin() : undefined
-      passphrase.value = ''
-      if (gateway) {
-        emit('signedIn',await api<WebSession>('auth/login',{mobile:mobile.value,...(encrypted ?? {vercode:code.value})}))
-        return
-      }
-      let deviceId = await SecureStorage.getItem('deviceId')
-      if (!deviceId) {
+      let deviceId = gateway ? '' : await SecureStorage.getItem('deviceId')
+      if (!gateway && !deviceId) {
         deviceId = Array.from(crypto.getRandomValues(new Uint8Array(16)), byte => byte.toString(16).padStart(2, '0')).join('')
         await SecureStorage.setItem('deviceId', deviceId)
       }
-      const session = await vehicleSession(await login(mobile.value, encrypted ?? code.value, deviceId))
+      const encrypted = byPassword.value ? await encryptLogin(deviceId ?? '') : undefined
+      passphrase.value = ''
+      const phone = mobile.value
+      if (gateway) {
+        const account = await api<WebSession>('auth/login',{mobile:phone,...(encrypted ?? {vercode:code.value})})
+        await bindPinOwner(phone,account.expiresAt)
+        emit('signedIn',account)
+        return
+      }
+      if (!deviceId) throw new ApiError('无法获取设备标识')
+      const session = await vehicleSession(await login(phone, encrypted ?? code.value, deviceId))
+      await bindPinOwner(phone,session.expiresAt)
       await SecureStorage.setItem('session', JSON.stringify(session))
       emit('signedIn', session)
     }
@@ -120,14 +126,14 @@ async function submit(mode: 'sms' | 'login') {
 <template>
   <main v-if="route.name === 'register' || route.name === 'reset'" class="subpage stack gap16">
     <section class="glass panel stack gap16">
-      <h2>{{ route.name === 'register' ? '使用长安汽车官方账号' : '已有账号，没设过密码？' }}</h2>
-      <p class="body-md">{{ route.name === 'register' ? '在长安汽车 App 的登录或注册页，使用购车预留或接收车辆分享的手机号，按提示完成验证。' : '在长安汽车 App 用原手机号和短信验证码登录，在账号安全设置中查找登录密码。忘记密码时可使用官方找回流程。' }}</p>
+      <h2>{{ route.name === 'register' ? '使用长安汽车官方账号' : '找回长安账号密码' }}</h2>
+      <p class="body-md">{{ route.name === 'register' ? '在长安汽车 App 的登录或注册页，使用购车预留或接收车辆分享的手机号，按提示完成验证。' : '在长安汽车 App 使用原手机号验证身份并找回密码。首次设置密码，请用验证码登录后进入账号安全设置。' }}</p>
       <p class="body-sm muted">{{ route.name === 'register' ? '如果用验证码已经能看到车辆，沿用原账号即可，无需重复注册。' : '登录密码和车控 PIN 用途不同。没有密码也可以继续用验证码登录。' }}</p>
       <OfficialApp />
     </section>
     <section class="glass card stack gap12">
       <h2>返回逸动云控</h2>
-      <p class="body-md muted">用同一手机号登录后，系统会查询这个账号已绑定和获授权的车辆。注册新账号不会自动绑定车辆。</p>
+      <p v-if="route.name === 'register'" class="body-md muted">用同一手机号登录后，系统会查询这个账号已绑定和获授权的车辆。注册新账号不会自动绑定车辆。</p>
       <button v-if="!preview" type="button" class="primary" @click="router.replace('/login/pass')">去密码登录 <ArrowRight :size="17" /></button>
       <button type="button" class="link" @click="router.replace('/login')">{{ preview ? '返回体验登录' : '使用验证码登录' }}</button>
     </section>
@@ -144,7 +150,7 @@ async function submit(mode: 'sms' | 'login') {
         placeholder="请输入手机号" aria-label="手机号" :readonly="preview || !!pending" @input="passphrase = code = message = ''; sent = reveal = false" />
     </label></div>
     <div v-if="byPassword" class="stack gap4">
-      <div class="between label-sm">登录密码<button type="button" @click="router.push('/login/reset')">忘记密码</button></div>
+      <span class="label-sm">登录密码</span>
       <div class="field">
       <input v-model="passphrase" :type="reveal ? 'text' : 'password'" aria-label="账号密码" autocomplete="current-password"
         placeholder="请输入长安账号密码" :readonly="!!pending" @input="message = ''" />
@@ -162,28 +168,18 @@ async function submit(mode: 'sms' | 'login') {
       </button>
     </div>
     </div>
-    <label v-if="!preview" class="row gap8 body-sm"><input required type="checkbox" />已阅读并同意《用户服务协议》与《车辆隐私政策》</label>
     <div v-if="message || (!byPassword && remaining && sent && !code) || (notice && !mobile)" class="feedback" role="status">
       <span v-if="message">{{ message }}</span>
       <span v-else-if="!byPassword && remaining && sent && !code" class="sent">验证码已发送，请查收短信</span>
       <span v-else-if="notice && !mobile">{{ notice }}</span>
     </div>
-    <button class="primary" :disabled="!!pending">
-      {{ preview ? '体验登录' : pending === 'login' ? '登录中' : '登录并进入车控' }}
-    </button>
+    <button class="primary" :disabled="!!pending" :aria-busy="pending === 'login'">登录</button>
     </section>
-    <div class="between gap8 account-links">
-      <button type="button" class="accent label-md" :disabled="!!pending" @click="router.push('/register')">注册账号</button>
-      <button type="button" class="label-md" :disabled="!!pending" @click="router.push('/login/reset')">设置或找回密码</button>
-    </div>
   </form>
 </template>
 
 <style scoped>
-.account-links { margin-top: 8px; }
 .sms .field { flex:1; min-width:0; }
 .sms button { border-radius:12px; padding:14px 12px; }
-input[type=checkbox] { width:16px; height:16px; flex:none; accent-color:var(--text); }
 .login .primary { height:44px; font-size:14px; }
-.account-links button { min-height: 40px; }
 </style>

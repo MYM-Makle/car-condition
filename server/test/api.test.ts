@@ -1,13 +1,16 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { createApp } from '../src/api.js'
+import { existsSync, mkdtempSync, readFileSync, rmdirSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { persistSessions, restoreSessions } from '../src/sessions.js'
 
 const http = globalThis.fetch
-async function local(demo: boolean) {
-  const app = await createApp(demo)
+async function local(demo: boolean, file = '', cookie = '') {
+  const app = await createApp(demo,file)
   await app.listen(0,'127.0.0.1')
   const base = await app.getUrl()
-  let cookie = ''
   async function call(path: string, body?: object) {
     const response = await http(`${base}/api/${path}`, { method:body?'POST':'GET',
       headers:{ cookie, 'X-Eado-Client':'mobile', 'Content-Type':'application/json' },body:body && JSON.stringify(body) })
@@ -18,8 +21,58 @@ async function local(demo: boolean) {
     }
     return response
   }
-  return { app, call }
+  return { app, call, get cookie() { return cookie } }
 }
+
+test('Windows H5 会话加密、重启恢复、隔离、失效与退出',{skip:process.platform!=='win32'},async () => {
+  const directory = mkdtempSync(join(tmpdir(),'eado-session-test-'))
+  const file = join(directory,'test.dpapi')
+  let service = await local(false,file)
+  const replies = [{access_token:'fixture',expires_in:300},{token:'fixture-private-session'},[{carId:7,carName:'样车'}]]
+  globalThis.fetch = async () => Response.json({code:0,data:replies.shift()})
+  try {
+    assert.equal((await service.call('auth/login',{mobile:'13'+'0'.repeat(9),vercode:'000000'})).status,200)
+    const cookie = service.cookie
+    const encrypted = readFileSync(file)
+    assert.ok(!encrypted.includes('fixture-private-session') && !encrypted.includes(cookie.split('=')[1]))
+    await service.app.close()
+    service = await local(false,file)
+    assert.equal((await service.call('vehicles')).status,401)
+    await service.app.close()
+    service = await local(false,file,cookie)
+    assert.equal((await service.call('vehicles')).status,200)
+    const saved = restoreSessions(file)
+    assert.equal(saved.length,1)
+    assert.equal((await service.call('auth/logout',{})).status,200)
+    assert.equal(existsSync(file),false)
+    await service.app.close()
+    service = await local(false,file,cookie)
+    assert.equal((await service.call('vehicles')).status,401)
+    saved[0][1].expiresAt = Date.now()-1
+    persistSessions(file,saved)
+    assert.deepEqual(restoreSessions(file),[])
+    assert.equal(existsSync(file),false)
+  } finally {
+    globalThis.fetch = http
+    await service.app.close()
+    rmSync(file,{force:true})
+    rmdirSync(directory)
+  }
+})
+
+test('备车与车型查询限制在当前账号车辆',async () => {
+  const {app,call} = await local(true)
+  try {
+    await call('auth/login',{})
+    await call('vehicles')
+    for (const name of ['protocol','functions','tracking','reportStatus','plans','planHistory','myRank','rankings']) {
+      assert.equal((await call('vehicles/foreign/'+name)).status,403)
+      assert.equal((await call('vehicles/fuel/'+name)).status,200)
+    }
+    assert.equal((await call('vehicles/fuel/plan')).status,400)
+    assert.equal((await call('vehicles/fuel/planStatus')).status,400)
+  } finally { await app.close() }
+})
 
 test('本机模拟联调，登录、车辆归属、各查询入口及退出',async () => {
   const {app,call} = await local(true)
@@ -57,6 +110,99 @@ test('本机模拟联调，登录、车辆归属、各查询入口及退出',asy
   } finally { globalThis.fetch = http; await app.close() }
 })
 
+test('模拟车窗和天窗指令按车辆保存，拒绝未知指令',async () => {
+  const {app,call} = await local(true)
+  try {
+    await call('auth/login',{})
+    await call('vehicles')
+    await call('vehicles/fuel/condition')
+    const path = 'vehicles/fuel/simulation'
+    assert.equal((await call(path,{command:'unknown'})).status,400)
+    assert.equal((await call(path,{command:'OpenWindow',locked:false})).status,400)
+    assert.equal((await call('vehicles/foreign/simulation',{command:'OpenWindow'})).status,403)
+    for (const [command,open,slit,roof] of [
+      ['OpenWindow',true,false,false],['WindowSlit',true,true,false],['OpenDormer',true,true,true],
+      ['CloseWindow',false,false,true],['CloseDormer',false,false,false],
+    ] as const) {
+      const result = await (await call(path,{command})).json()
+      assert.equal(result.command,command)
+      assert.equal(result.simulated,true)
+      const state = await (await call('vehicles/fuel/condition')).json()
+      assert.deepEqual(state.windowSides,Array(4).fill(open))
+      assert.deepEqual([state.windows,state.simulatedSlit,state.sunroof],[open,slit,roof])
+    }
+  } finally { await app.close() }
+})
+
+test('门锁、发动机和后备箱六项操作独立更新，模拟服务拒绝实车请求',async () => {
+  const {app,call} = await local(true)
+  try {
+    await call('auth/login',{})
+    await call('vehicles')
+    await call('vehicles/fuel/condition')
+    const path = 'vehicles/fuel/'
+    for (const [command,locked,engine,trunk] of [
+      ['UnLockDoor',false,false,false],['LockDoor',true,false,false],
+      ['OpenEngine',true,true,false],['CloseEngine',true,false,false],
+      ['OpenTrunk',true,false,true],['CloseTrunk',true,false,false],
+    ] as const) {
+      assert.equal((await call(path+'window-key',{command})).status,403)
+      const result = await (await call(path+'simulation',{command})).json()
+      assert.equal(result.command,command)
+      const state = result.condition
+      assert.deepEqual([state.locked,state.engine,state.trunk],[locked,engine,trunk])
+    }
+  } finally { await app.close() }
+})
+
+test('TLV 空调绑定本次计划与目标温度，拒绝修改及复用确认',async () => {
+  const {app,call} = await local(false)
+  const command = 'TLVAir:save:12:26:25:1'
+  const ciphertext = Buffer.alloc(128,1).toString('base64')
+  const replies = [{access_token:'fixture',expires_in:300},{token:'fixture'},[{carId:7,carName:'样车'}],'A'.repeat(216)]
+  globalThis.fetch = async () => Response.json({code:0,data:replies.shift()})
+  try {
+    await call('auth/login',{mobile:'13'+'0'.repeat(9),vercode:'000000'})
+    await call('vehicles')
+    assert.equal((await call('vehicles/7/window-key',{command:'TLVAir:save:12:26:99:1'})).status,400)
+    assert.equal((await call('vehicles/7/window-key',{command})).status,200)
+    assert.equal((await call('vehicles/7/window-control',{command:'TLVAir:start:12:26:26:1',ciphertext})).status,403)
+    assert.equal((await call('vehicles/7/window-control',{command,ciphertext})).status,403)
+  } finally { globalThis.fetch = http; await app.close() }
+})
+
+test('实车窗口仅允许本次确认的车辆与指令，等待车端回执，不重复下发',async () => {
+  const {app,call} = await local(false)
+  const ciphertext = Buffer.alloc(128,255).toString('base64')
+  const replies = [{access_token:'fixture',expires_in:300},{token:'fixture'},[{carId:7,carName:'样车'}],
+    'A'.repeat(216),'synthetic-proof',{taskId:'task'},{handleStatus:'Completed',handleCode:0}]
+  const calls:{url:URL;body:URLSearchParams}[] = []
+  globalThis.fetch = async (input,init) => {
+    calls.push({url:new URL(String(input)),body:new URLSearchParams(String(init?.body))})
+    return Response.json({code:0,data:replies.shift()})
+  }
+  const command = 'WindowSlit'
+  const target = 'vehicles/7/window-control'
+  try {
+    assert.equal((await call(target,{command,ciphertext})).status,401)
+    await call('auth/login',{mobile:'13'+'0'.repeat(9),vercode:'000000'})
+    await call('vehicles')
+    assert.equal((await call('vehicles/foreign/window-key',{command})).status,403)
+    assert.equal((await call('vehicles/7/window-key',{command:'unknown'})).status,400)
+    assert.equal((await call(target,{command,ciphertext})).status,403)
+    assert.equal((await call('vehicles/7/window-key',{command})).status,200)
+    assert.equal((await call(target,{command,ciphertext:'invalid'})).status,400)
+    assert.deepEqual(await (await call(target,{command,ciphertext})).json(),{completed:true})
+    assert.equal((await call(target,{command,ciphertext})).status,403)
+    assert.deepEqual(calls.slice(4).map(item=>item.url.pathname),['/app2/api/control/createPinVerifyCode','/app2/api/control/execute','/api/car/getControlInfoByTaskId'])
+    assert.equal(calls[5].body.get('pin'),ciphertext)
+    assert.equal(calls[5].body.get('pinVerifyCode'),'synthetic-proof')
+    assert.equal(calls[5].body.get('cmd'),command)
+    assert.equal(calls[5].url.searchParams.has('pin'),false)
+    assert.equal(calls[6].body.get('taskId'),'task')
+  } finally { globalThis.fetch = http; await app.close() }
+})
+
 test('查询版调用隔离的上游响应，保持只读兼容顺序，过期清除会话',async () => {
   const {app,call} = await local(false)
   const paths:string[] = []
@@ -76,6 +222,7 @@ test('查询版调用隔离的上游响应，保持只读兼容顺序，过期�
     const info = await (await call('auth/login',{mobile,vercode:'000000'})).json()
     assert.deepEqual(Object.keys(info).sort(),['demo','expiresAt'])
     assert.equal((await call('vehicles')).status,200)
+    assert.equal((await call('vehicles/7/simulation',{command:'OpenWindow'})).status,403)
     assert.equal((await call('vehicles/7/simulation',{trunk:true})).status,403)
     assert.equal((await call('vehicles/7/violations',{})).status,400)
     assert.equal((await (await call('vehicles/7/condition')).json()).fuelRange,0)
@@ -96,7 +243,12 @@ test('密码登录只接受密文，单次提交并共用车辆会话',async () 
   const publicKey = 'A'.repeat(216), mobile = '13'+'0'.repeat(9)
   const ciphertext = Buffer.alloc(128,255).toString('base64')
   const results = [{publicKey,enKeyId:'42'},{access_token:'local',expires_in:300},{token:'vehicle-session'},[]]
-  globalThis.fetch = async input => {
+  globalThis.fetch = async (input,init) => {
+    if (calls.length === 1) {
+      assert.equal(init?.method,'POST')
+      assert.equal(new Headers(init?.headers).get('content-type'),'application/x-www-form-urlencoded')
+      assert.equal(init?.body,'')
+    }
     calls.push(new URL(String(input)))
     return Response.json({code:0,data:results.shift()})
   }
@@ -109,7 +261,16 @@ test('密码登录只接受密文，单次提交并共用车辆会话',async () 
     assert.equal((await call('vehicles')).status,200)
     assert.equal(calls[0].pathname,'/app2/api/security/key')
     assert.equal(calls[0].searchParams.get('mobile'),mobile)
-    assert.equal(calls[1].pathname,'/app2/api/oauth2login/token/stageOne')
+    assert.equal(calls[1].pathname,'/appauth/api/v2/user/sercret-login-solid')
+    assert.equal(calls[1].searchParams.has('mobile'),false)
+    assert.equal(calls[1].searchParams.get('phone'),mobile)
+    assert.equal(calls[1].searchParams.get('enKeyId'),key.enKeyId)
+    assert.equal(calls[0].searchParams.get('deviceId'),calls[1].searchParams.get('deviceId'))
+    assert.equal(calls[0].searchParams.get('isNev'),'0')
+    assert.equal(calls[1].searchParams.get('refreshToken'),'')
+    assert.equal(calls[1].searchParams.get('isNev'),'0')
+    assert.match(calls[1].searchParams.get('deviceId') ?? '',/^[a-f0-9]{32}$/)
+    assert.equal(calls[1].searchParams.get('deviceId'),calls[2].searchParams.get('deviceId'))
     assert.equal(calls[1].searchParams.get('password'),ciphertext)
     assert.equal(calls[1].searchParams.has('vercode'),false)
     assert.equal(calls[3].searchParams.get('token'),'vehicle-session')

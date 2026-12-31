@@ -3,9 +3,19 @@ import { ChevronRight, CarFront, Check, LogOut } from '@lucide/vue'
 import { useRoute } from 'vue-router'
 import type { Vehicle } from './changan.ts'
 import OfficialApp from './OfficialApp.vue'
+import { ref } from 'vue'
+import { forgetPin } from './windowPin.ts'
+
+const clearResult = ref('')
+async function clearWindowPin() {
+  try {
+    await forgetPin()
+    clearResult.value = '已清除车控码，下次需手动输入'
+  } catch { clearResult.value = '清除失败，请重试' }
+}
 
 defineProps<{ vehicles:Vehicle[]; current?:Vehicle; loading:boolean; error:string; demo:boolean }>()
-const emit = defineEmits<{ select:[Vehicle]; refresh:[]; logout:[usePassword?:boolean] }>()
+const emit = defineEmits<{ select:[Vehicle]; refresh:[]; logout:[] }>()
 const route = useRoute()
 </script>
 
@@ -23,12 +33,19 @@ const route = useRoute()
     <button class="primary" :disabled="loading" @click="emit('refresh')">{{ loading ? '正在刷新…' : '已完成，刷新车辆列表' }}</button>
   </main>
   <main v-else-if="route.name === 'security'" class="subpage stack gap16">
+    <section v-if="!demo" class="glass panel stack gap12">
+      <h2>本机车控码</h2>
+      <p class="body-md muted" role="status">{{ clearResult || '记住后，本机当前登录可直接控车，无需指纹。仅保留最近保存的一辆车，退出登录时清除。' }}</p>
+      <button type="button" class="primary" @click="clearWindowPin">清除已保存的车控码</button>
+    </section>
     <section class="glass panel stack gap16">
-      <h2>沿用当前长安账号</h2>
-      <p class="body-md muted">用当前手机号在长安汽车 App 中验证身份，在账号安全设置中设置或找回登录密码。无需重新注册或绑定已有车辆。</p>
+      <h2>修改登录密码</h2>
+      <p class="body-md muted">在长安汽车 App 的账号安全设置中验证身份并修改密码。</p>
+      <h2>忘记密码？</h2>
+      <p class="body-md muted">使用原手机号在长安汽车 App 找回密码，再返回这里登录。</p>
       <OfficialApp />
     </section>
-    <button v-if="!demo" class="link" @click="emit('logout',true)">退出当前账号，去密码登录</button>
+    <button v-if="!demo" class="link" @click="emit('logout')">退出当前账号，去密码登录</button>
   </main>
   <main v-else class="subpage">
     <div class="glass card">
@@ -46,7 +63,7 @@ const route = useRoute()
     <section v-if="current" class="glass card grid2 gap12 label-md" aria-label="车辆信息">
       <RouterLink to="/records/detail">车辆详情</RouterLink><RouterLink to="/records/permissions">车辆权限</RouterLink>
       <RouterLink to="/records/messages">账号消息</RouterLink><RouterLink to="/records/media">历史照片</RouterLink>
-      <RouterLink v-if="!demo" to="/account/security">设置登录密码</RouterLink>
+      <RouterLink v-if="!demo" to="/account/security">修改或找回密码</RouterLink>
     </section>
     <RouterLink v-if="!demo" class="link row" to="/vehicles/link">绑定或接收车辆<ChevronRight class="inline-arrow" :size="14" /></RouterLink>
     <button class="logout" @click="emit('logout')"><LogOut :size="17" />退出登录</button>

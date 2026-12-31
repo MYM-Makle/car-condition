@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import { Snowflake, Sun, Wind, Thermometer, Minus, Plus, Armchair, CircleGauge, Wrench, ShieldCheck, ChevronRight } from '@lucide/vue'
+import { Snowflake, Sun, Wind, Thermometer, Minus, Plus, CircleGauge, Wrench, ShieldCheck, ChevronRight } from '@lucide/vue'
 import { computed, ref } from 'vue'
 import type { Condition, Vehicle } from './changan.ts'
 import { useReading } from './useReading.ts'
 import type { ReadVehicle, Resource } from './readings.ts'
 
 const props = defineProps<{ car: Partial<Condition>; vehicle: Vehicle; read: ReadVehicle; preview:boolean; simulate:(patch:Partial<Condition>)=>Promise<void> }>()
-const climate = defineModel<{ target: number; seat: number; fragrance: boolean; preset: string }>({ required: true })
+const climate = defineModel<{ target: number; preset: string }>({ required: true })
 const emit = defineEmits<{ notice: [string]; log:[string]; records:[Resource] }>()
 const preview = props.preview
 const adjusting = ref(false)
@@ -26,14 +26,11 @@ const status = computed(() => {
   return `${state} · 车内 ${props.car.temperature ?? '--'}°C`
 })
 
-async function adjust(setting: 'temp' | 'seat' | 'preset', value: number) {
+async function adjust(setting: 'temp' | 'preset', value: number) {
   if (adjusting.value) return
   const options = { ...climate.value }
   let patch:Partial<Condition> | undefined, message:string
-  if (setting === 'seat') {
-    options.seat = value
-    message = '主驾座椅加热 · ' + ['关', '1档低热', '2档高热'][value]
-  } else if (setting === 'temp') {
+  if (setting === 'temp') {
     options.target = Math.min(32, Math.max(16, options.target + value))
     options.preset = ''
     patch = { ac:true }
@@ -42,9 +39,8 @@ async function adjust(setting: 'temp' | 'seat' | 'preset', value: number) {
     options.preset = presets[value].id
     if (value !== 2) {
       options.target = value === 0 ? 18 : 26
-      options.seat = value === 0 ? 0 : 2
     }
-    patch = { ac: value !== 2, sunroof: value === 2, windows: value !== 1 }
+    patch = { ac: value !== 2, sunroof: value === 2, windows: value !== 1, simulatedSlit: value !== 1 }
     message = presets[value].status
   }
   adjusting.value = true
@@ -61,7 +57,12 @@ async function adjust(setting: 'temp' | 'seat' | 'preset', value: number) {
 <template>
   <main class="stack gap16">
 
-    <section class="panel glass stack gap16" aria-label="智能空调与预设模式">
+    <RouterLink v-if="!preview" to="/climate" class="glass panel stack gap12">
+      <div class="between"><h2 class="row gap4"><Thermometer :size="18" />空调与备车计划</h2><ChevronRight :size="16" /></div>
+      <span class="body-md">{{ status }}</span>
+      <small>设定 {{ car.acTarget ?? '--' }}°C · 风量 {{ car.acFan ?? '--' }} 档</small>
+    </RouterLink>
+    <section v-else class="panel glass stack gap16" aria-label="智能空调与预设模式">
       <div class="between gap8">
         <RouterLink to="/climate"><h2 class="row gap4"><Thermometer class="accent" :size="18" />智能空调预设 <small v-if="!preview">模拟</small></h2></RouterLink>
         <span class="pill chip"><span class="label-sm" :class="mode?.id === 'winter' ? 'amber' : car.ac || mode ? 'accent' : 'muted'">{{ status }}</span></span>
@@ -79,14 +80,6 @@ async function adjust(setting: 'temp' | 'seat' | 'preset', value: number) {
           <component :is="item.icon" :size="20" :class="item.color" />
           <span class="stack gap4"><span class="label-lg">{{ item.label }}</span><span class="body-sm brief">{{ item.brief }}</span></span>
         </button>
-      </div>
-      <div class="between gap8 divided">
-        <span class="row gap4 body-md"><Armchair class="amber" :size="18" />主驾座椅加热</span>
-        <div class="pill segment row gap4 muted">
-          <button v-for="(level, i) in ['关', '1档', '2档']" :key="level" class="chip" :aria-pressed="climate.seat === i" @click="adjust('seat', i)">
-            <span class="label-sm">{{ level }}</span>
-          </button>
-        </div>
       </div>
     </section>
     <section class="glass panel stack gap12" aria-label="四轮胎压与胎温监测">
@@ -115,11 +108,11 @@ async function adjust(setting: 'temp' | 'seat' | 'preset', value: number) {
       <button class="glass summary" @click="emit('records','history')">
         <div class="between"><span class="label-md muted">下次保养</span><Wrench class="amber" :size="18" /></div>
         <p class="headline mono">{{ maintenance.value?.remaining?.toLocaleString('en-US') ?? '--' }} <span class="body-sm muted">km</span></p>
-        <span class="body-sm muted">{{ maintenance.pending ? '加载中…' : maintenance.error ? '查看并重试' : maintenance.value?.date || '查看保养记录' }}</span>
+        <span class="body-sm muted">{{ maintenance.pending ? '加载中…' : maintenance.error ? '查看并重试' : [maintenance.value?.date, maintenance.value?.mileage ? maintenance.value.mileage.toLocaleString()+' km' : ''].filter(Boolean).join(' · ') || '查看保养记录' }}</span>
       </button>
       <button class="glass summary" @click="emit('records','violations')">
         <div class="between"><span class="label-md muted">违章查询</span><ShieldCheck class="accent" :size="18" /></div>
-        <p class="title">{{ preview ? '暂无违章' : '查询记录' }}</p><small>查看违章详情<ChevronRight class="inline-arrow" :size="14" /></small>
+        <p class="headline mono">{{ preview ? '0' : '--' }} <small>条</small></p><small>{{ preview?'暂无违章':'查看违章详情' }}<ChevronRight class="inline-arrow" :size="14" /></small>
       </button>
     </section>
 

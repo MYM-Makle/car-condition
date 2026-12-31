@@ -1,7 +1,228 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { formatTime, getVehicles, parseCondition } from '../src/changan.ts'
-import { parsers, readVehicle, type Resource } from '../src/readings.ts'
+import { ApiError, controlReceipt, executeVehicleCommand, formatTime, getVehicles, parseCondition, sharedPermissions, vehicleCommands, waitForReceipt } from '../src/changan.ts'
+import { climateAction, executeClimate, parsers, readVehicle, type Resource } from '../src/readings.ts'
+
+test('车控码明确错误才要求重新输入，控制器超时不清除车控码',()=>{
+  assert.throws(()=>controlReceipt({status:'FAILED',msg:'车控密码错误'},'one'),{code:'PIN_INVALID'})
+  assert.throws(()=>controlReceipt({status:'FAILED',msg:'PIN码不正确'},'one'),{code:'PIN_INVALID'})
+  assert.throws(()=>controlReceipt({status:'TIMEOUT',msg:'控制器响应超时'},'one'),{code:'CONTROL_FAILED'})
+  assert.throws(()=>controlReceipt({status:'FAILED',msg:'车控码验证超时'},'one'),{code:'CONTROL_FAILED'})
+})
+
+test('回执短时断网只重查状态，支持迟到回执，30 秒后标记本地超时',async context=>{
+  context.mock.timers.enable({apis:['Date','setTimeout'],now:1})
+  let calls = 0
+  const pending = waitForReceipt('one',async()=>{
+    calls++
+    if (calls===1) throw new ApiError('断网','NETWORK_ERROR')
+    return calls===15 ? {status:'SUCCESS',finish:true} : {status:'PENDING'}
+  })
+  for(let count=0;count<15;count++) {
+    context.mock.timers.tick(count<10?900:2000)
+    await new Promise(resolve=>setImmediate(resolve))
+  }
+  assert.deepEqual(await pending,{completed:true})
+  assert.equal(calls,15)
+  const timeout = assert.rejects(waitForReceipt('two',async()=>({status:'PENDING'})),{code:'CONTROL_UNKNOWN'})
+  context.mock.timers.tick(30000)
+  await timeout
+})
+
+test('回执区分车端失败、待确认、其他任务和明确成功',()=>{
+  assert.throws(()=>controlReceipt({status:'FAILED',msg:'控制器响应超时',errorCode:510},'one'),{code:'CONTROL_FAILED',message:'控制器响应超时（错误码：510）'})
+  assert.throws(()=>controlReceipt({handleStatus:'RunFailure',handleMsg:'控制失败'},'one'),/控制失败/)
+  assert.throws(()=>controlReceipt({handleStatus:'Completed',handleCode:12,msg:'控制失败',handleStatusDesc:'车门未锁'},'one'),/车门未锁（错误码：12）/)
+  assert.throws(()=>controlReceipt({status:'FAILED',msg:'成功'},'one'),/未返回具体原因/)
+  assert.equal(controlReceipt({status:'SUCCESS',finish:false},'one'),false)
+  assert.equal(controlReceipt({status:'SUCCESS',finish:true,taskId:'other'},'one'),false)
+  assert.equal(controlReceipt({handleStatus:'Completed'},'one'),false)
+  assert.equal(controlReceipt({status:'PENDING',finish:false},'one'),false)
+  assert.equal(controlReceipt({status:'SUCCESS',finish:true},'one'),true)
+  assert.equal(controlReceipt({handleStatus:'Completed',handleCode:0},'one'),true)
+})
+
+test('回执查询不匹配时仅回退读取，不重复下发后备箱指令',async()=>{
+  const original = globalThis.fetch
+  const session = {token:'synthetic',deviceId:'fixture',expiresAt:Date.now()+60000}
+  const car = {id:'sample',name:'demo',isNev:false,plate:'',trim:''}
+  const calls:string[] = []
+  const replies = [{code:0,data:'proof'},{code:0,data:{taskId:'one'}},{code:40005},
+    {code:0,data:{handleStatus:'RunFailure',handleCode:9,handleMsg:'控制器响应超时'}}]
+  globalThis.fetch = async input=>{
+    calls.push(new URL(String(input)).pathname)
+    return Response.json(replies.shift())
+  }
+  try {
+    await assert.rejects(executeVehicleCommand(session,car,'OpenTrunk',Buffer.alloc(128,1).toString('base64')),{code:'CONTROL_FAILED',message:'控制器响应超时（错误码：9）'})
+    assert.deepEqual(calls,['/app2/api/control/createPinVerifyCode','/app2/api/control/execute','/api/car/getControlInfoByTaskId','/api/car/getControlInfo'])
+  } finally { globalThis.fetch=original }
+})
+
+test('TLV 调温回读、单次执行、拒绝混合计划及未验证操作',async () => {
+  const session = {token:'synthetic',deviceId:'fixture',expiresAt:Date.now()+60000}
+  const car = {id:'sample',name:'demo',isNev:false,plate:'',trim:''}
+  const ciphertext = Buffer.alloc(128,1).toString('base64')
+  const plan = (temperature:number) => ({id:12,enable:0,title:'测试',items:[{type:'airConditioner',params:{cmd:'OpenAir',temperature,windPower:'1'}}]})
+  const original = globalThis.fetch
+  const calls:{path:string;body:string}[] = []
+  const replies:unknown[] = ['TLV',[plan(26)]]
+  globalThis.fetch = async (input,init) => {
+    calls.push({path:new URL(String(input)).pathname,body:String(init?.body)})
+    return Response.json({code:0,data:replies.shift()})
+  }
+  const run = (command:string) => executeClimate(session,car,command,ciphertext,()=>true)
+  const save = 'TLVAir:save:12:26:24:1'
+  const start = 'TLVAir:start:12:24:24:1'
+  try {
+    assert.equal(climateAction('TLVAir:start:12:24:25:1'),undefined)
+    assert.equal(climateAction('TLVAir:save:12:24:50:1'),undefined)
+    await assert.rejects(run(save))
+    await readVehicle(session,car,'plans')
+    for (const invalid of [{...plan(26),enable:1},{...plan(26),items:[...plan(26).items,{}]},plan(25),{...plan(26),carId:'other'}]) {
+      replies.push(invalid)
+      await assert.rejects(run(save),/变化/)
+    }
+    for (const invalid of [false,{},null]) {
+      replies.push(plan(26),invalid)
+      await assert.rejects(run(save),/验证/)
+    }
+    assert.ok(!calls.some(call=>call.path.includes('/update/') || call.path.includes('/execute/')))
+    replies.push(plan(26),true,{},plan(24))
+    assert.equal((await run(save)).completed,true)
+    const payload = JSON.parse(calls.find(call=>call.path.endsWith('/update/12'))!.body)
+    assert.deepEqual(payload.airConditioning,{acControl:1,airTemperature:240,airWind:1})
+    assert.equal(payload.items[0].params.temperature,24)
+    assert.equal(payload.enable,0)
+    assert.ok(!calls.some(call=>call.path.includes('/execute/')))
+    replies.push(plan(24),true,plan(24),{taskId:'test-task'},{handleStatus:'Completed',handleCode:0})
+    assert.equal((await run(start)).completed,true)
+    const sent = calls.filter(call=>call.path.endsWith('/execute/12'))
+    assert.equal(sent.length,1)
+    assert.deepEqual(JSON.parse(sent[0].body),{carId:car.id})
+  } finally { globalThis.fetch = original }
+})
+
+test('车控验证失败、要求短信或无回执时不重发、不报成功',async () => {
+  const original = globalThis.fetch
+  const session = {token:'synthetic',deviceId:'fixture',expiresAt:Date.now()+60000}
+  const car = {id:'sample',name:'demo',isNev:false,plate:'',trim:''}
+  const ciphertext = Buffer.alloc(128,255).toString('base64')
+  try {
+    for (const {command} of vehicleCommands) {
+      for (const result of [{code:1,msg:'车控密码错误'},{code:1004},{code:0,data:{}}]) {
+        let calls = 0
+        globalThis.fetch = async () => Response.json(++calls === 1 ? {code:0,data:'fixture'} : result)
+        await assert.rejects(executeVehicleCommand(session,car,command,ciphertext),/密码错误|短信验证|任务编号/)
+        assert.equal(calls,2)
+      }
+    }
+  } finally { globalThis.fetch = original }
+})
+
+test('协议缺失时仅采信车辆详情，不从备车列表地址推断协议',async () => {
+  const session = {token:'synthetic',deviceId:'fixture',expiresAt:Date.now()+60000}
+  const car = {id:'sample',name:'demo',isNev:false,plate:'',trim:''}
+  const original = globalThis.fetch
+  const replies = [{code:0,data:{}},{code:0,data:{carProtocol:'mqtt'}},{code:40005},{code:40005},{code:0,data:{}},{code:0,data:[{tripId:'123'}]},{code:403}]
+  globalThis.fetch = async () => Response.json(replies.shift())
+  try {
+    assert.equal(await readVehicle(session,car,'protocol'),'MQTT')
+    assert.equal((await readVehicle(session,car,'plans')).protocol,'')
+    await assert.rejects(readVehicle(session,car,'plan',{id:'123'}))
+    await assert.rejects(readVehicle(session,car,'protocol'),{code:'403'})
+    assert.equal(replies.length,0)
+  } finally { globalThis.fetch = original }
+})
+
+test('备车计划按协议查询，任务和详情仅限当前会话车辆',async () => {
+  const session = {token:'synthetic',deviceId:'fixture',expiresAt:Date.now()+60000}
+  const car = {id:'sample',name:'demo',isNev:false,plate:'',trim:''}
+  const original = globalThis.fetch
+  const calls:string[] = []
+  const replies:unknown[] = [{protocolType:'TLV'},[{tripId:123,enable:0,items:[{type:'airConditioner',params:{temperature:26,windPower:'0'}}]}],{airConditioning:{airTemperature:255}},[{taskId:'abc'}],{statusDesc:'处理中'},'MQTT',[]]
+  globalThis.fetch = async (input,init) => {
+    const url = new URL(String(input))
+    calls.push(init?.method+' '+url.pathname+url.search)
+    return Response.json({code:0,data:replies.shift()})
+  }
+  try {
+    const plans = await readVehicle(session,car,'plans')
+    assert.equal(plans.protocol,'TLV')
+    assert.equal(plans.entries[0].enabled,false)
+    assert.equal(plans.entries[0].wind,0)
+    assert.equal(plans.entries[0].temperature,26)
+    await assert.rejects(readVehicle({...session},car,'plan',{id:'123'}))
+    await assert.rejects(readVehicle(session,car,'plan',{id:'list'}))
+    assert.equal((await readVehicle(session,car,'plan',{id:'123'})).temperature,25.5)
+    await readVehicle(session,car,'planHistory')
+    await assert.rejects(readVehicle(session,{...car,id:'other'},'planStatus',{id:'abc'}))
+    assert.equal(await readVehicle(session,car,'planStatus',{id:'abc'}),'处理中')
+    assert.equal((await readVehicle(session,car,'plans')).protocol,'MQTT')
+    await assert.rejects(readVehicle(session,car,'planHistory'))
+    assert.equal(calls.length,7)
+    assert.ok(calls[1].startsWith('GET /app2/api/smart-trip/list?carId=sample'))
+    assert.ok(calls[4].includes('execute/status?taskId=abc'))
+    assert.ok(calls[6].startsWith('GET /app-apigw/orchestrate/'))
+  } finally { globalThis.fetch = original }
+})
+
+test('车型配置、轨迹、里程榜与座舱零值，拒绝访问不回退',async () => {
+  const session = {token:'synthetic',deviceId:'fixture',expiresAt:Date.now()+60000}
+  const car = {id:'sample',name:'demo',isNev:false,plate:'',trim:''}
+  const original = globalThis.fetch
+  let count = 0
+  globalThis.fetch = async (_,init) => {
+    count++
+    assert.equal(init?.method,'POST')
+    assert.deepEqual(JSON.parse(String(init?.body)),{carId:'sample'})
+    return Response.json(count===1 ? {code:0,data:['#airBtn','unknown',{code:'engineBtn',support:0}]} : {code:403})
+  }
+  try {
+    assert.deepEqual(await readVehicle(session,car,'functions'),['空调'])
+    await assert.rejects(readVehicle(session,car,'functions'),{code:'403'})
+    assert.equal(count,2)
+  } finally { globalThis.fetch = original }
+  assert.equal(parsers.tracking({enable:0}).enabled,false)
+  assert.equal(parsers.tracking({}).enabled,null)
+  assert.deepEqual(parsers.rankings([{rank:1,mileage:0},{rank:2}]),[{rank:1,km:0}])
+  const condition = parseCondition({airConditioning:{acControl:0,airTemperature:245,airWind:0}})
+  assert.equal(condition.ac,false)
+  assert.equal(condition.acTarget,24.5)
+  assert.equal(condition.acFan,0)
+})
+
+test('权限解析不把响应状态当作车控权限', () => {
+  assert.deepEqual(parsers.permissions({code:0,success:true}),[])
+  assert.deepEqual(parsers.permissions(['success']),[])
+  assert.deepEqual(parsers.permissions({success:true,data:{perms:[{name:'',code:'car_control'},{code:'car_dg',enabled:0}]}}),['car_control'])
+  assert.deepEqual(parsers.permissions({success:true,car_condition:1,car_control:false}),['car_condition'])
+  assert.deepEqual(parsers.permissions({permissions:{success:true,lock:true}}),['lock'])
+})
+
+test('权限无匹配时只向新版传入收到的授权编号，拒绝访问不重试', async () => {
+  const original = globalThis.fetch
+  const session = {token:'synthetic',deviceId:'fixture',expiresAt:Date.now()+60000}
+  const car = {id:'sample',name:'demo',isNev:false,plate:'',trim:''}
+  sharedPermissions.set(car,{sharedPermId:'incoming',sharePermId:'outgoing'})
+  const calls:URL[] = []
+  const missing = {code:1,msg:'没有匹配项'}
+  const replies = [missing,{code:0,data:{perms:[{code:'car_control'}]}},missing,missing,{code:4}]
+  globalThis.fetch = async input => {
+    calls.push(new URL(String(input)))
+    return Response.json(replies.shift())
+  }
+  try {
+    assert.deepEqual(await readVehicle(session,car,'permissions'),['car_control'])
+    assert.equal(calls[0].searchParams.has('sharedPermId'),false)
+    assert.equal(calls[1].pathname,'/app2/api/v2/car/perms')
+    assert.equal(calls[1].searchParams.get('sharedPermId'),'incoming')
+    assert.equal(calls[1].searchParams.has('sharePermId'),false)
+    await assert.rejects(readVehicle(session,car,'permissions'),{code:'PERMISSIONS_NOT_FOUND'})
+    await assert.rejects(readVehicle(session,car,'permissions'),{code:'403'})
+    assert.equal(calls.length,5)
+  } finally { globalThis.fetch = original }
+})
 
 test('坐标校验、地址降级、未知坐标系不导航', () => {
   assert.throws(() => parsers.location({lat:0,lng:0}),/定位/)

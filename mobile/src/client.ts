@@ -7,7 +7,8 @@ export type Account = Session | WebSession
 
 export async function api<T>(path: string, body?: object): Promise<T> {
   const controller = new AbortController()
-  const timer = window.setTimeout(() => controller.abort(), 50000)
+  const control = path.endsWith('/window-control')
+  const timer = window.setTimeout(() => controller.abort(), control ? 90000 : 50000)
   try {
     const response = await fetch('/api/'+path, {
       method: body ? 'POST' : 'GET', credentials:'same-origin', cache:'no-store', redirect:'error', signal:controller.signal,
@@ -22,6 +23,7 @@ export async function api<T>(path: string, body?: object): Promise<T> {
     return result
   } catch (e) {
     if (e instanceof ApiError) throw e
+    if (control) throw new ApiError((controller.signal.aborted?'本地 H5 等待服务超时':'本地 H5 与服务连接中断')+'，请核实车况，勿重复操作','CONTROL_UNKNOWN')
     throw new ApiError('无法连接车辆服务，请稍后重试')
   } finally {
     clearTimeout(timer)

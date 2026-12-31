@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ChevronRight, Palette, Share2, UserPlus } from '@lucide/vue'
+import { ChevronRight, KeyRound, Sparkles, Route, Palette, Share2, UserPlus } from '@lucide/vue'
 import { onActivated, ref } from 'vue'
 import type { Vehicle } from './changan.ts'
 import { useReading } from './useReading.ts'
@@ -66,7 +66,7 @@ function share() {
           <span class="mono-sm muted">{{ vehicle.vinSuffix ? `VIN *${vehicle.vinSuffix}` : vehicle.name }}</span>
         </div>
         <p class="body-sm muted">{{ preview && !vehicle.isNev ? '1.4T 蓝鲸旗舰版 · 机油寿命 82%' : vehicle.trim }}</p>
-        <div class="flow row"><button class="pill label-sm accent" @click.stop="emit('records','balance')" @keydown.enter.stop>车机流量 {{ balance.pending ? '…' : balance.value?.label || '--' }}<ChevronRight class="inline-arrow" :size="14" /></button></div>
+        <div class="flow row"><button class="pill label-sm accent" @click.stop="emit('records','messages')" @keydown.enter.stop>车机流量 {{ balance.pending ? '…' : balance.value?.label || '--' }}<ChevronRight class="inline-arrow" :size="14" /></button></div>
       </div>
     </article>
 
@@ -127,13 +127,24 @@ function share() {
       </button>
       <span v-else-if="!shares.length" class="body-sm muted">暂无当前分享记录</span>
     </section>
-    <section class="glass panel stack gap8 scenes" aria-label="车辆信息">
+    <section class="glass panel stack gap12">
+      <div class="between"><h2 class="row gap4"><KeyRound :size="17" />车辆钥匙</h2><RouterLink class="body-sm muted" to="/records/keyShares">钥匙分享<ChevronRight class="inline-arrow" :size="14" /></RouterLink></div>
+    </section>
+    <section class="glass panel stack gap8 scenes">
+      <RouterLink class="between body-md" to="/climate"><span class="row gap8"><Sparkles :size="16" />早高峰通勤自动热车</span><small>定时备车<ChevronRight class="inline-arrow" :size="14" /></small></RouterLink>
+      <RouterLink class="between divided body-md" to="/find"><span class="row gap8"><Route :size="16" />行车轨迹自动记录</span><small>查看轨迹<ChevronRight class="inline-arrow" :size="14" /></small></RouterLink>
+    </section>
+    <details class="glass panel scenes">
+      <summary class="label-md">车辆信息与账号管理</summary>
+      <div class="stack gap8 divided">
       <RouterLink class="between body-md" to="/records/detail">车辆详情 <small>查看配置<ChevronRight class="inline-arrow" :size="14" /></small></RouterLink>
+      <RouterLink class="between divided body-md" to="/control-history">操作历史 <small>查看车控回执<ChevronRight class="inline-arrow" :size="14" /></small></RouterLink>
       <RouterLink class="between divided body-md" to="/records/permissions">车辆权限 <small>查看权限<ChevronRight class="inline-arrow" :size="14" /></small></RouterLink>
-      <RouterLink class="between divided body-md" to="/records/messages">流量与消息 <small>查看消息<ChevronRight class="inline-arrow" :size="14" /></small></RouterLink>
+      <RouterLink class="between divided body-md" to="/records/messages">流量 · OTA · 消息 <small>查看消息<ChevronRight class="inline-arrow" :size="14" /></small></RouterLink>
       <RouterLink class="between divided body-md" to="/records/media">历史照片 <small>查看相册<ChevronRight class="inline-arrow" :size="14" /></small></RouterLink>
       <RouterLink class="between divided body-md" to="/vehicles">切换车辆 / 退出登录 <span><ChevronRight class="inline-arrow" :size="14" /></span></RouterLink>
-    </section>
+      </div>
+    </details>
   </main>
 </template>
 
@@ -156,6 +167,8 @@ form input, form .grid2 button { border-radius: 8px; padding: 8px 12px; text-ali
 form input { background: var(--raised); border: 1px solid var(--line); font-size: 16px; }
 form .label-md { display: block; }
 .submit { padding: 8px; border-radius: 99px; background: var(--accent); color: var(--bg); }
+summary { cursor:pointer; }
+details[open] summary { margin-bottom:10px; }
 .scenes .between { padding-bottom: 4px; }
 .scenes .between:first-child { padding-top: 4px; }
 @media (max-width: 359px) {

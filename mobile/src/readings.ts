@@ -1,4 +1,4 @@
-import { ApiError, formatTime, maintenanceIds, numberOf, record, request, sharedPermissions, sharingIds, text, type Session, type Vehicle } from './changan.ts'
+import { ApiError, waitForReceipt, formatTime, maintenanceIds, numberOf, record, request, sharedPermissions, sharingIds, text, type Session, type Vehicle } from './changan.ts'
 
 type Row = Record<string, unknown>
 export type Query = { id?: string; startTime?: string; endTime?: string; date?: string; page?: string; cityId?:string; authorization?:string }
@@ -123,7 +123,60 @@ function sharing(value:unknown, incoming = false, keysOnly = false) {
   })
 }
 
+function airPlan(row:Row) {
+  const items = Array.isArray(row.items) ? row.items.filter(record) : []
+  const item = items.find(entry => entry.type === 'airConditioner' || entry.funType === 'air')
+  const params = record(item?.params) ? item.params : {}
+  const air = record(row.airConditioning) ? row.airConditioning : {}
+  const tenths = numberOf(air.airTemperature)
+  const temperature = numberOf(params.temperature) ?? (tenths == null ? null : tenths / 10)
+  const enabled = row.enable ?? row.enabled
+  const wind = numberOf(params.windPower ?? air.airWind)
+  const id = identifier(row.tripId ?? row.id)
+  const airOnly = Array.isArray(row.items) && row.items.length===1 && item?.type==='airConditioner' && params.cmd==='OpenAir'
+  return {
+    controllable:airOnly && (enabled===false || numberOf(enabled)===0) && !!climateAction(['TLVAir','start',id,temperature,temperature,wind].join(':')),
+    id, title:text(row.title ?? row.taskName) || '备车计划',
+    time:text(row.executeTime), days:Array.isArray(row.executeDate) ? row.executeDate.map(identifier).filter(Boolean).join('、') : text(row.executeDate),
+    enabled:enabled === true || numberOf(enabled) === 1 ? true : enabled === false || numberOf(enabled) === 0 ? false : null,
+    temperature:temperature != null && temperature >= 14 && temperature <= 35 ? temperature : null,
+    wind, ahead:numberOf(row.aheadSecond),
+    task:identifier(row.taskId), status:text(row.handleStatusDesc ?? row.statusDesc ?? row.status),
+  }
+}
+
+function ranking(row:Row) {
+  return { rank:numberOf(row.rank ?? row.ranking ?? row.rankNo), km:numberOf(row.mileage ?? row.totalMileage ?? row.distance ?? row.km) }
+}
+
 export const parsers = {
+  protocol(value:unknown) {
+    const type = text(record(value) ? value.protocolType ?? value.carProtocol : value).toUpperCase()
+    return type === 'TLV' || type === 'MQTT' ? type : ''
+  },
+  functions(value:unknown) {
+    const labels:Record<string,string> = { airBtn:'空调', bookAirBtn:'预约空调', airGradeBtn:'风量调节', airControlS401:'空调控制', purificationBtn:'空气净化', doorBtn:'车门锁', trunkBtn:'后备箱', engineBtn:'发动机', WindowSeamsBtn:'车窗留缝', SkylightWarpingBtn:'天窗起翘' }
+    const source = record(value) ? value.functions ?? value.funcList ?? value.functionList ?? value.list ?? value : value
+    const entries = Array.isArray(source) ? source : record(source) ? Object.keys(source).filter(key => source[key] === true || source[key] === 1) : []
+    const names = entries.map(entry => {
+      const row = record(entry) ? entry : {}
+      if (row.enabled === false || row.support === false || numberOf(row.enabled) === 0 || numberOf(row.support) === 0) return ''
+      const key = text(row.funcCode ?? row.functionCode ?? row.code ?? row.key ?? entry).replace(/^#/,'')
+      return text(row.funcName ?? row.functionName ?? row.name) || (Object.hasOwn(labels,key) ? labels[key] : '')
+    })
+    return [...new Set(names.filter(Boolean))]
+  },
+  plans(value:unknown, protocol = '') { return { protocol, entries:list(value,'smartTripList','tripList','plans').map(airPlan) } },
+  plan(value:unknown) { return airPlan(object(value)) },
+  planHistory(value:unknown) { return list(value,'historyList','tripList').map(airPlan) },
+  planStatus(value:unknown) {
+    const row = record(value) ? value : {}
+    return text(row.handleStatusDesc ?? row.statusDesc ?? row.handleStatus ?? row.status ?? value) || '未返回执行状态'
+  },
+  rankings(value:unknown) { return list(value,'rankList','mileageRankList').map(ranking).filter(item => item.km != null && item.km >= 0) },
+  myRank(value:unknown) { return ranking(object(value)) },
+  tracking:featureState,
+  reportStatus:featureState,
   detail(value: unknown) {
     const row = object(value)
     return { name: text(row.carName ?? row.seriesName), trim: text(row.confName ?? row.modelName),
@@ -131,10 +184,18 @@ export const parsers = {
       vinSuffix: text(row.vin).length === 17 ? text(row.vin).slice(-4) : '' }
   },
   permissions(value: unknown) {
-    const source = record(value) ? value.permissions ?? value.perms ?? value.permList ?? value.list ?? value : value
-    if (record(source)) return Object.keys(source).filter(k => source[k] === true || source[k] === 1)
-    if (!Array.isArray(source)) throw new ApiError('暂无权限信息')
-    return source.flatMap(row => record(row) ? (row.enabled === false || row.authorized === false ? [] : [text(row.permName ?? row.permissionName ?? row.name ?? row.code)]) : [text(row)]).filter(Boolean)
+    const payload = record(value) && 'data' in value ? value.data : value
+    const source = record(payload) ? payload.permissions ?? payload.perms ?? payload.permList ?? payload.list ?? payload : payload
+    if (record(source)) {
+      return Object.keys(source).filter(key => (source[key] === true || source[key] === 1) &&
+        (source !== payload || key.startsWith('car_') || key === 'basic') && !['success','code','status'].includes(key))
+    }
+    if (!Array.isArray(source)) return []
+    return source.map(row => {
+      if (!record(row)) return text(row)
+      if (row.enabled === false || row.enabled === 0 || row.authorized === false || row.authorized === 0) return ''
+      return text(row.permName) || text(row.permissionName) || text(row.name) || text(row.code)
+    }).filter(name => name && name.toLowerCase() !== 'success')
   },
   location(value: unknown) {
     const source = object(value)
@@ -264,13 +325,100 @@ async function loadReport(session:Session, car:Vehicle, daily:boolean, date:stri
   throw new ApiError(explicit ? '所选日期暂无用车报告' : daily ? '近 7 天暂无日报' : '近 12 个月暂无月报','EMPTY')
 }
 
+function featureState(value:unknown) {
+  const state = record(value) ? value.enable ?? value.enabled : value
+  return { enabled:state === true || numberOf(state) === 1 ? true : state === false || numberOf(state) === 0 ? false : null }
+}
+
+const planAccess = new WeakMap<Vehicle,{session:Session; plans:Set<string>; tasks:Set<string>}>()
+
+export function climateAction(command:string) {
+  const match = /^TLVAir:(save|start):([\w-]{1,100}):(\d{2}):(\d{2}):([1-5])$/.exec(command)
+  if (!match) return
+  const [,mode,id,previous,target,fan] = match
+  const temperature = Number(target)
+  if (/^(list|get-history|create|update|delete|execute|enable-status)$/i.test(id) || temperature<16 || temperature>32 || (mode==='start') !== (previous===target)) return
+  return {command,id,previous:Number(previous),temperature,wind:Number(fan),start:mode==='start',
+    label:(mode==='start'?'启动空调':'保存空调计划')+' '+temperature+'°C · '+fan+' 档',patch:{}}
+}
+
+export async function executeClimate(session:Session,car:Vehicle,command:string,ciphertext:string,stillActive:()=>boolean) {
+  const action = climateAction(command)
+  const access = planAccess.get(car)
+  if (!action || access?.session!==session || !access.plans.has(action.id)) throw new ApiError('请刷新当前车辆的 TLV 备车计划')
+  if (!/^[A-Za-z0-9+/]{170,684}={0,2}$/.test(ciphertext) || ciphertext.length%4 || ![128,256,384,512].includes(atob(ciphertext).length)) throw new ApiError('车控参数无效')
+  const carId = car.id
+  const base = '/app2/api/smart-trip/'
+  const readPlan = async () => {
+    const row = object(await request('GET',base+action.id,{carId,loading:'true'},session,car.isNev))
+    const plan = airPlan(row)
+    if (plan.id!==action.id || (row.carId!=null && identifier(row.carId)!==carId) || !plan.controllable || plan.wind!==action.wind || plan.temperature!==action.previous || access!==planAccess.get(car) || !stillActive()) throw new ApiError('计划或车辆已变化，请刷新后确认')
+    return row
+  }
+  const row = await readPlan()
+  const verified = await request('POST','/app2/api/control/check-pin',{},session,car.isNev,{carId,pin:ciphertext})
+  if (verified!==true && !(record(verified) && verified.verified===true)) throw new ApiError('未获得车控码验证通过的回执，未操作空调')
+  if (access!==planAccess.get(car) || !stillActive()) throw new ApiError('备车计划已刷新，请重新确认')
+  if (!action.start) {
+    const item = (row.items as Row[])[0]
+    const params = {...object(item.params),temperature:action.temperature}
+    const payload:Row = {carId,items:[{...item,params}],airConditioning:{acControl:1,airTemperature:action.temperature*10,airWind:action.wind}}
+    for (const key of ['title','userId','aheadSecond','enable','cardModel','executeTime','executeDate','freqType']) if (key in row) payload[key]=row[key]
+    if (row.enable==null) throw new ApiError('缺少预约开关，未修改计划')
+    await request('POST',base+'update/'+action.id,{},session,car.isNev,undefined,payload)
+    const updated = await readVehicle(session,car,'plan',{id:action.id})
+    if (updated.id!==action.id || !updated.controllable || updated.temperature!==action.temperature || updated.wind!==action.wind) throw new ApiError('未能确认新温度，请刷新计划核实')
+    return {completed:true}
+  }
+  await readPlan()
+  const result = await request('POST',base+'execute/'+action.id,{},session,car.isNev,undefined,{carId})
+  const taskId = identifier(record(result)?result.taskId:result)
+  if (!/^[\w-]{1,100}$/.test(taskId)) throw new ApiError('未返回任务编号，请核实车况，勿重复启动')
+  access.tasks.add(taskId)
+  return waitForReceipt(taskId,()=>request('GET',base+'execute/status',{taskId},session,car.isNev),1500)
+}
+
 export async function readVehicle<K extends Resource>(session: Session, car: Vehicle, name: K, query: Query = {}): Promise<Readings[K]> {
+  const access = planAccess.get(car)
   const today = new Date(Date.now()+8*3600000).toISOString().slice(0,10)
   const date = query.date || today
   const params: Record<string,string> = { carId: car.id }
   const page = query.page ?? '1'
   let routes: ['GET' | 'POST', string][]
+  let protocol = ''
   switch (name) {
+    case 'protocol': routes = [['POST','/app-apigw/vot-api-server/api/product/getProtocolTypeByCarId'],['GET','/app-apigw/vot-api-server/api/product/getProtocolTypeByCarId']]; break
+    case 'functions': {
+      const raw = await request('POST','/app-apigw/vot-connect-conf-center/api/device/appGetCarConfFunc',{},session,car.isNev,undefined,{carId:car.id})
+        .catch(error => { if (error instanceof ApiError && error.code === '40005') return []; throw error })
+      const result = parsers.functions(raw)
+      if (result.length) return result as Readings[K]
+      routes = [['GET','/app2/api/car/func']]; break
+    }
+    case 'plans': {
+      planAccess.delete(car)
+      protocol = await readVehicle(session,car,'protocol')
+      const legacy = '/app2/api/smart-trip/list'
+      const modern = '/app-apigw/orchestrate/api/smart-trip/vehicle/v1.0/list'
+      routes = protocol === 'MQTT' ? [['GET',modern]] : protocol === 'TLV' ? [['GET',legacy]] : [['GET',legacy],['GET',modern]]
+      break
+    }
+    case 'plan':
+      if (!query.id || !/^[\w-]{1,100}$/.test(query.id) || /^(list|get-history|create|update|delete|execute|enable-status)$/i.test(query.id) || access?.session !== session || !access.plans.has(query.id)) throw new ApiError('请刷新当前车辆的备车计划')
+      params.loading = 'true'
+      routes = [['GET','/app2/api/smart-trip/'+query.id]]; break
+    case 'planHistory':
+      if (access?.session !== session) throw new ApiError('请先查询当前车辆的备车计划')
+      routes = [['GET','/app2/api/smart-trip/get-history']]; break
+    case 'planStatus':
+      if (!query.id || !/^[\w-]{1,100}$/.test(query.id) || access?.session !== session || !access.tasks.has(query.id)) throw new ApiError('请刷新当前车辆的备车任务')
+      delete params.carId
+      params.taskId = query.id
+      routes = [['GET','/app2/api/smart-trip/execute/status']]; break
+    case 'reportStatus': routes = [['GET','/app2/api/car-report/get-status'],['POST','/app2/api/car-report/get-status']]; break
+    case 'rankings': routes = [['GET','/app2/api/car-report/mileage-rank-list']]; break
+    case 'myRank': routes = [['GET','/app2/api/car-report/mileage-rank-my']]; break
+    case 'tracking': routes = [['POST','/app2/api/trajectory/status'],['GET','/app2/api/trajectory/status']]; break
     case 'detail': routes = [['GET','/app2/api/car/detail']]; break
     case 'permissions': routes = [['GET','/app2/api/car/perms'],['GET','/app2/api/v2/car/perms']]; break
     case 'location': routes = [['GET','/app2/api/car/location'],['POST','/appserver/api/cardata/getCarLocation']]; break
@@ -349,9 +497,31 @@ export async function readVehicle<K extends Resource>(session: Session, car: Veh
   }
   for (const [index,[method,path]] of routes.entries()) {
     try {
-      const raw = await request(method,path,{...params},session,car.isNev)
+      if (name === 'permissions' && index === 1) {
+        const sharedPermId = sharedPermissions.get(car)?.sharedPermId
+        if (sharedPermId) params.sharedPermId = sharedPermId
+      }
+      const raw = name === 'protocol' && method === 'POST'
+        ? await request(method,path,{},session,car.isNev,undefined,{carId:car.id})
+        : await request(method,path,{...params},session,car.isNev)
+      if (name === 'media' && index === 0 && !parsers.media(raw).length) continue
+      if (name === 'plans') {
+        const result = parsers.plans(raw,protocol)
+        if (result.protocol === 'TLV') planAccess.set(car,{session,plans:new Set(result.entries.map(item=>item.id)),tasks:new Set(result.entries.map(item=>item.task))})
+        else planAccess.delete(car)
+        return result as Readings[K]
+      }
+      if (name === 'planHistory' || name === 'plan') {
+        const result = name === 'planHistory' ? parsers.planHistory(raw) : parsers.plan(raw)
+        for (const item of Array.isArray(result) ? result : [result]) if (item.task) access?.tasks.add(item.task)
+        return result as Readings[K]
+      }
       if (name === 'permissions') {
         sharedPermissions.set(car,{...sharedPermissions.get(car),...(record(raw) ? sharingIds(raw) : {})})
+        const permissions = parsers.permissions(raw)
+        if (!permissions.length && index === 0 && record(raw) && raw.success === true &&
+          !['permissions','perms','permList','list'].some(key => key in raw)) continue
+        return permissions as Readings[K]
       }
       if (name === 'shares' || name === 'shareHistory' || name === 'keyShares') {
         const users = sharing(raw,!!params.sharedPermId,name === 'keyShares')
@@ -366,9 +536,24 @@ export async function readVehicle<K extends Resource>(session: Session, car: Veh
         }
         return result as Readings[K]
       }
+      if (name === 'protocol') {
+        const detected = parsers.protocol(raw)
+        if (detected || path === '/app2/api/car/detail') return detected as Readings[K]
+        routes.splice(index+1, routes.length, ['GET','/app2/api/car/detail'])
+        continue
+      }
       return parsers[name](raw) as Readings[K]
     } catch (e) {
-      if (!(e instanceof ApiError) || e.code !== '40005' || index === routes.length - 1) throw e
+      if (!(e instanceof ApiError)) throw e
+      if (name === 'permissions' && e.message === '没有匹配项') {
+        if (index === 0) continue
+        throw new ApiError('未查到车辆权限记录，无法判断车控支持范围','PERMISSIONS_NOT_FOUND')
+      }
+      if (name === 'protocol' && e.code === '40005' && index === routes.length - 1) {
+        if (path === '/app2/api/car/detail') return '' as Readings[K]
+        routes.push(['GET','/app2/api/car/detail'])
+      }
+      if (e.code !== '40005' || index === routes.length - 1) throw e
     }
   }
   throw new ApiError('暂无数据')

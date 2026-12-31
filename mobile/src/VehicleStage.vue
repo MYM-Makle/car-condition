@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, ref, shallowRef } from 'vue'
-import { Rotate3d, Sun, Snowflake, Armchair, Leaf, Camera, CarFront, TriangleAlert } from '@lucide/vue'
+import { Rotate3d, Sun, Camera, TriangleAlert } from '@lucide/vue'
 import type { Condition } from './changan.ts'
 
 const EadoView = defineAsyncComponent(() => import('./EadoView.vue'))
-const props = defineProps<{ car: Partial<Condition>; plate?: string; seat: number; fragrance: boolean; target: number; slit:boolean; preview:boolean }>()
+const scene = ref<InstanceType<typeof EadoView>>()
+const props = defineProps<{ car: Partial<Condition>; plate?: string; slit:boolean; preview:boolean }>()
 const emit = defineEmits<{
-  control: ['sunroof' | 'lights' | 'windows' | 'trunk' | 'ac' | 'seat' | 'fragrance' | 'doors' | 'hood', number?]
+  control: ['sunroof' | 'lights' | 'windows' | 'trunk' | 'ac' | 'doors' | 'hood', number?]
   notice: [string]
 }>()
 const preview = props.preview
@@ -20,9 +21,10 @@ const flash = ref(0)
 const hazards = ref(false)
 const labelsByPart = { windows: '四窗', sunroof: '天窗', trunk: '尾箱' }
 const hotspots = shallowRef<{ key: keyof typeof labelsByPart; left: number; top: number }[]>([])
+const cabinPoints = shallowRef<{ key:number; left:number; top:number }[]>([])
 const lockFlash = ref(0)
 const exterior = [[50, 6], [0, 1], [-62, 6], [90, 1.5], [12, 46]]
-const cabin = [[0, -4, 72], [-26, -10, 68], [0, 46, 78], [180, -6, 76]]
+const cabin = [[0, -4, 80], [-36, -12, 64], [0, 56, 78], [180, -6, 76]]
 const labels = [ ['前45°', '侧身轮廓', '车尾', '星瞳前脸', '车顶'], ['中控双联屏', '主驾位', '全景天窗', '后排空间'], ['俯瞰全景', '前视广角', '后视广角'] ]
 const pose = shallowRef(exterior[0])
 const angle = computed(() => {
@@ -40,7 +42,7 @@ function changeView(to: number, preset = 0) {
 }
 
 function cycle() {
-  changeView(view.value, free.value || view.value === 1 ? 0 : (index.value + 1) % labels[view.value].length)
+  changeView(view.value, free.value ? 0 : (index.value + 1) % labels[view.value].length)
 }
 
 function capture() {
@@ -56,7 +58,7 @@ function focusPart(key: string, door?: number) {
     else lockFlash.value++
     return
   }
-  if (key === 'seat' || key === 'fragrance' || (key === 'ac' && view.value === 1)) return
+  if (key === 'ac' && view.value === 1) return
   if (door !== undefined || key === 'hood') return
   if (key === 'ac') changeView(1)
   else if (key === 'trunk') changeView(0, 2)
@@ -76,14 +78,13 @@ function opening(key: 'sunroof' | 'windows' | 'trunk' | 'doors') {
 
 <template>
   <section class="vehicle-stage" aria-label="车辆视图">
-    <div v-show="view !== 3" class="photo" :class="{ exterior: view === 0 }">
+    <div class="photo" :class="{ exterior: view === 0 }">
       <img v-if="view === 2" src="/eado/panorama.jpg" alt="逸动 PLUS 俯视示意图" draggable="false" @click="cycle"
         :style="{ transform: ['none', 'scale(1.35) translateX(14%)', 'scale(1.35) translateX(-14%)'][index] }" />
       <img v-else-if="!ready || failed" :src="view ? '/eado/interior.jpg' : '/eado/eado-plus.webp'" alt="逸动 PLUS 参考图" />
-      <EadoView v-show="view < 2 && !failed" :slit="slit" :inside="view === 1" :pose="pose" :car="car" :plate="plate" :flash="flash" :seat="seat" :fragrance="fragrance"
+      <EadoView ref="scene" v-show="view < 2 && !failed" :slit="slit" :inside="view === 1" :pose="pose" :car="car" :plate="plate" :flash="flash" @cabin-points="cabinPoints = $event"
         :hazards="hazards && view === 0" :lock-flash="lockFlash" @hotspots="hotspots = $event"
         @ready="ready = true" @failed="failed = true" @rotate="free = true" @part="(key, door) => emit('control', key, door)" />
-      <div class="vignette" />
       <button class="pill chip row gap4 label-sm angle" @click="cycle">
         <Rotate3d class="accent" :size="14" />{{ angle }}
       </button>
@@ -99,53 +100,39 @@ function opening(key: 'sunroof' | 'windows' | 'trunk' | 'doors') {
         </div>
       </template>
       <template v-else-if="view === 1">
-        <button class="pill chip row gap4 label-sm upper-right" :class="{ active: car.ac }" @click="emit('control', 'ac')">
-          <Snowflake class="accent" :size="14" />空调 · {{ car.ac == null ? '--' : car.ac ? '运行' : '待机' }}{{ preview ? ` ${target}°C` : '' }}
+        <button v-for="point in failed ? [] : cabinPoints" :key="point.key" class="hotspot"
+          @pointerdown="scene?.pointerDown($event)" @pointermove="scene?.drag($event)" @pointerup="scene?.pointerUp($event)" @pointercancel="scene?.pointerUp($event)"
+          :style="{ left: point.left+'px', top: point.top+'px' }" :aria-pressed="point.key === 4 ? car.ac ?? undefined : !free && index === point.key"
+          :aria-label="labels[1][point.key] ?? '空调'" @click="point.key === 4 ? emit('control','ac') : changeView(1,point.key)">
+          <span class="pill label-sm">{{ labels[1][point.key] ?? '空调' }}</span>
         </button>
-        <button class="pill chip row gap4 label-sm lower-left" :class="{ active: seat }" @click="emit('control', 'seat')">
-          <Armchair class="amber" :size="14" />座椅加热 · {{ seat ? `${seat}档` : '关' }}
-        </button>
-        <button class="pill chip row gap4 label-sm lower-right" :class="{ active: fragrance }" @click="emit('control', 'fragrance')"><Leaf class="accent" :size="14" />香氛 · {{ fragrance ? '运行中' : '关' }}</button>
-        <div class="presets row gap4">
-          <button v-for="(label, i) in labels[1]" :key="label" class="pill chip label-sm" :class="{ active: !free && index === i }" @click="changeView(1,i)">{{ label }}</button>
-        </div>
       </template>
       <template v-else>
-        <button class="pill chip row gap4 label-sm upper-right" @click="capture"><Camera class="accent" :size="14" />远程拍照</button>
+        <RouterLink v-if="!preview" class="pill chip row gap4 label-sm upper-right" to="/records/media"><Camera class="accent" :size="14" />历史照片</RouterLink>
+        <button v-else class="pill chip row gap4 label-sm upper-right" @click="capture"><Camera class="accent" :size="14" />模拟拍照</button>
         <button class="pill chip row label-sm lower-left" @click="index = 1">前视广角</button>
         <button class="pill chip row label-sm lower-right" @click="index = 2">后视广角</button>
       </template>
     </div>
-    <div v-if="view === 3" class="pressures stack">
-      <div class="between"><span class="label-md">四轮胎压实时透视</span><span class="mono-sm accent">电瓶 {{ car.voltage ?? '--' }}V{{ preview ? ' · 正常' : '' }}</span></div>
-      <div class="grid2 gap12">
-        <div v-for="(wheel, i) in ['左前轮', '右前轮', '左后轮', '右后轮']" :key="wheel" class="glass between">
-          <span class="body-sm muted">{{ wheel }}</span><span class="mono-md">{{ car.tires?.[i] == null ? '--' : (car.tires[i] / 100).toFixed(1) }} bar</span>
-        </div>
-      </div>
-    </div>
-    <div class="view-picker between gap8">
+    <div class="view-picker">
       <div class="pill segment row gap4" role="tablist" aria-label="3D 视角切换">
-        <button v-for="(label, i) in ['外观', '座舱', '360°', '胎压']" :key="label" class="chip" role="tab"
+        <button v-for="(label, i) in ['外观', '座舱', '360°']" :key="label" class="chip" role="tab"
           :aria-selected="view === i" @click="changeView(i)"><span class="label-md">{{ label }}</span></button>
       </div>
-      <button v-if="view === 1" class="pill chip row gap4 label-sm" @click="changeView(0)"><CarFront class="accent" :size="13" />回到车身</button>
-      <button v-else class="pill chip row gap4 label-sm" @click="changeView(1)"><Armchair class="accent" :size="13" />进座舱</button>
     </div>
   </section>
 </template>
 
 <style scoped>
-.photo, .pressures { height: 192px; position: relative; overflow: hidden; }
-.photo { background: var(--studio,radial-gradient(ellipse at 50% 57%, #444c59 0%, #1b202a 48%, #090c12 82%)); }
+.photo { height:228px; position:relative; overflow:hidden; }
+.photo::before { content:''; position:absolute; inset:0; background:var(--studio,radial-gradient(ellipse at 50% 57%, #444c59 0%, #1b202a 48%, #090c12 82%));
+  mask-image:linear-gradient(transparent,#000 28%,#000 72%,transparent); }
+.photo:not(.exterior) :deep(canvas), .photo:not(.exterior) img { mask-image:linear-gradient(transparent,#000 18%,#000 72%,transparent); }
+.photo:not(.exterior) .hotspot { touch-action:none; }
 .photo img { width: 100%; height: 100%; object-fit: cover; cursor: pointer; touch-action: pan-y; transition: transform .5s; }
 .photo > button, .lamps { position: absolute; }
 .lamps [aria-pressed=true] { color: var(--danger); border-color: currentColor; background: var(--raised); }
-.presets { position: absolute; bottom: 36px; left: 0; right: 0; justify-content: center; }
-.presets button { padding: 6px 9px; }
-.photo:has(.presets) .lower-left, .photo:has(.presets) .lower-right { bottom: 82px; }
-.photo.exterior { height: 228px; }
-.exterior :deep(canvas), .exterior img { height: 192px; }
+.exterior :deep(canvas), .exterior img { height:192px; mask-image:linear-gradient(#000 83%,transparent); }
 .hotspot { width: 30px; height: 30px; margin: -15px; display: grid; place-items: center; border-radius: 50%; }
 .hotspot::before { content: ''; width: 9px; height: 9px; background: #fff; border: 2px solid #243445bb; border-radius: 50%; box-shadow: 0 0 0 4px #ffffff50, 0 1px 6px #0008; }
 .hotspot[aria-pressed=true]::before { background: #00b889; border-color: white; box-shadow: 0 0 0 5px #00b88955; }
@@ -157,17 +144,11 @@ function opening(key: 'sunroof' | 'windows' | 'trunk' | 'doors') {
 .upper-right { right: 16px; top: 16px; }
 .lower-left { left: 16px; bottom: 64px; }
 .lower-right { right: 16px; bottom: 64px; }
-.pressures { padding: 8px 16px 56px; }
-.pressures .grid2 { margin: auto 0; }
-.pressures .glass { padding: 12px; border-radius: 14px; }
-.view-picker { position: relative; margin-top: -24px; padding: 0 16px; }
-.view-picker .pill { color: var(--text); }
+.view-picker { position:relative; margin:-24px 16px 0; }
+.view-picker button { flex:1; }
 @media (max-width: 359px) {
   .angle { left: 8px; top: 4px; }
-  .photo, .pressures { height: 192px; }
   .upper-right { top: 45px; }
   .chip { padding-inline: 8px; }
-  .pressures .glass { padding-inline: 7px; }
-  .pressures .mono-md { font-size: 14px; }
 }
 </style>
