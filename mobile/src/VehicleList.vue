@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ChevronRight, CarFront, Check, LogOut } from '@lucide/vue'
 import { useRoute } from 'vue-router'
-import type { Vehicle } from './changan.ts'
+import type { Session, Vehicle } from './changan.ts'
 import OfficialApp from './OfficialApp.vue'
 import { ref } from 'vue'
 import { forgetPin } from './windowPin.ts'
@@ -14,7 +14,7 @@ async function clearWindowPin() {
   } catch { clearResult.value = '清除失败，请重试' }
 }
 
-defineProps<{ vehicles:Vehicle[]; current?:Vehicle; loading:boolean; error:string; demo:boolean }>()
+defineProps<{ vehicles:Vehicle[]; current?:Vehicle; loading:boolean; error:string; demo:boolean; renewable:boolean; diagnostics?:Session['loginDiagnostics'] }>()
 const emit = defineEmits<{ select:[Vehicle]; refresh:[]; logout:[] }>()
 const route = useRoute()
 </script>
@@ -38,14 +38,6 @@ const route = useRoute()
       <p class="body-md muted" role="status">{{ clearResult || '记住后，本机当前登录可直接控车，无需指纹。仅保留最近保存的一辆车，退出登录时清除。' }}</p>
       <button type="button" class="primary" @click="clearWindowPin">清除已保存的车控码</button>
     </section>
-    <section class="glass panel stack gap16">
-      <h2>修改登录密码</h2>
-      <p class="body-md muted">在长安汽车 App 的账号安全设置中验证身份并修改密码。</p>
-      <h2>忘记密码？</h2>
-      <p class="body-md muted">使用原手机号在长安汽车 App 找回密码，再返回这里登录。</p>
-      <OfficialApp />
-    </section>
-    <button v-if="!demo" class="link" @click="emit('logout')">退出当前账号，去密码登录</button>
   </main>
   <main v-else class="subpage">
     <div class="glass card">
@@ -63,14 +55,21 @@ const route = useRoute()
     <section v-if="current" class="glass card grid2 gap12 label-md" aria-label="车辆信息">
       <RouterLink to="/records/detail">车辆详情</RouterLink><RouterLink to="/records/permissions">车辆权限</RouterLink>
       <RouterLink to="/records/messages">账号消息</RouterLink><RouterLink to="/records/media">历史照片</RouterLink>
-      <RouterLink v-if="!demo" to="/account/security">修改或找回密码</RouterLink>
+      <RouterLink v-if="!demo" to="/account/security">本机车控码</RouterLink>
     </section>
     <RouterLink v-if="!demo" class="link row" to="/vehicles/link">绑定或接收车辆<ChevronRight class="inline-arrow" :size="14" /></RouterLink>
+    <p v-if="!demo" class="body-sm muted">{{ renewable ? '登录到期时将自动尝试续期' : diagnostics?.reason || '本次登录未记录续期诊断' }}</p>
+    <details v-if="!demo && diagnostics" class="body-sm muted">
+      <summary>登录响应字段（不含值）</summary>
+      <p>stageOne：{{ diagnostics.stageOne.join('、') }}</p>
+      <p>user/info：{{ diagnostics.userInfo?.join('、') || '未取得' }}</p>
+    </details>
     <button class="logout" @click="emit('logout')"><LogOut :size="17" />退出登录</button>
   </main>
 </template>
 
 <style scoped>
 .empty { text-align: center; }
+details { margin-top:8px; overflow-wrap:anywhere; }
 a.link { display: flex; justify-content: center; }
 </style>

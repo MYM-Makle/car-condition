@@ -220,7 +220,8 @@ test('查询版调用隔离的上游响应，保持只读兼容顺序，过期�
     assert.equal((await call('auth/sms',{mobile})).status,200)
     assert.equal((await call('auth/sms',{mobile})).status,429)
     const info = await (await call('auth/login',{mobile,vercode:'000000'})).json()
-    assert.deepEqual(Object.keys(info).sort(),['demo','expiresAt'])
+    assert.deepEqual(Object.keys(info).sort(),['demo','expiresAt','loginDiagnostics'])
+    assert.equal(info.loginDiagnostics.reason,'未取得有效的 refresh_token、client_id')
     assert.equal((await call('vehicles')).status,200)
     assert.equal((await call('vehicles/7/simulation',{command:'OpenWindow'})).status,403)
     assert.equal((await call('vehicles/7/simulation',{trunk:true})).status,403)
@@ -237,43 +238,57 @@ test('查询版调用隔离的上游响应，保持只读兼容顺序，过期�
   } finally { globalThis.fetch = http; await app.close() }
 })
 
-test('密码登录只接受密文，单次提交并共用车辆会话',async () => {
-  const {app,call} = await local(false)
-  const calls:URL[] = []
-  const publicKey = 'A'.repeat(216), mobile = '13'+'0'.repeat(9)
-  const ciphertext = Buffer.alloc(128,255).toString('base64')
-  const results = [{publicKey,enKeyId:'42'},{access_token:'local',expires_in:300},{token:'vehicle-session'},[]]
-  globalThis.fetch = async (input,init) => {
-    if (calls.length === 1) {
-      assert.equal(init?.method,'POST')
-      assert.equal(new Headers(init?.headers).get('content-type'),'application/x-www-form-urlencoded')
-      assert.equal(init?.body,'')
-    }
-    calls.push(new URL(String(input)))
-    return Response.json({code:0,data:results.shift()})
-  }
+test('Windows H5 访问令牌到期后重启可续期，轮换结果加密落盘',{skip:process.platform!=='win32'},async () => {
+  const directory = mkdtempSync(join(tmpdir(),'eado-renew-test-'))
+  const file = join(directory,'test.dpapi')
+  let service = await local(false,file)
+  const replies = [{access_token:'fixture',expires_in:60,refresh_token:'original',client_id:'fixture-app'},
+    {token:'vehicle-session'}, {access_token:'renewed',expires_in:600,refresh_token:'rotated'}, []]
+  globalThis.fetch = async () => Response.json({code:0,data:replies.shift()})
   try {
-    assert.equal((await call('auth/login',{mobile,ciphertext:'not-valid',enKeyId:'42'})).status,400)
-    const key = await (await call('auth/login-key',{mobile})).json()
-    assert.equal(key.enKeyId,'42')
-    const info = await (await call('auth/login',{mobile,ciphertext,enKeyId:key.enKeyId})).json()
-    assert.deepEqual(Object.keys(info).sort(),['demo','expiresAt'])
-    assert.equal((await call('vehicles')).status,200)
-    assert.equal(calls[0].pathname,'/app2/api/security/key')
-    assert.equal(calls[0].searchParams.get('mobile'),mobile)
-    assert.equal(calls[1].pathname,'/appauth/api/v2/user/sercret-login-solid')
-    assert.equal(calls[1].searchParams.has('mobile'),false)
-    assert.equal(calls[1].searchParams.get('phone'),mobile)
-    assert.equal(calls[1].searchParams.get('enKeyId'),key.enKeyId)
-    assert.equal(calls[0].searchParams.get('deviceId'),calls[1].searchParams.get('deviceId'))
-    assert.equal(calls[0].searchParams.get('isNev'),'0')
-    assert.equal(calls[1].searchParams.get('refreshToken'),'')
-    assert.equal(calls[1].searchParams.get('isNev'),'0')
-    assert.match(calls[1].searchParams.get('deviceId') ?? '',/^[a-f0-9]{32}$/)
-    assert.equal(calls[1].searchParams.get('deviceId'),calls[2].searchParams.get('deviceId'))
-    assert.equal(calls[1].searchParams.get('password'),ciphertext)
-    assert.equal(calls[1].searchParams.has('vercode'),false)
-    assert.equal(calls[3].searchParams.get('token'),'vehicle-session')
-    assert.equal(calls.length,4)
+    const info = await (await service.call('auth/login',{mobile:'13'+'0'.repeat(9),vercode:'000000'})).json()
+    assert.deepEqual(Object.keys(info).sort(),['demo','expiresAt','loginDiagnostics','renewable'])
+    assert.equal(info.loginDiagnostics.reason,'')
+    const cookie = service.cookie
+    await service.app.close()
+    const saved = restoreSessions(file)
+    saved[0][1].accessExpiresAt = Date.now()-1
+    persistSessions(file,saved)
+    service = await local(false,file,cookie)
+    assert.deepEqual(await (await service.call('auth/session')).json(),info)
+    assert.equal((await service.call('vehicles')).status,200)
+    const restored = restoreSessions(file)[0][1]
+    assert.equal(restored.token,'renewed')
+    assert.equal(restored.refreshToken,'rotated')
+    assert.equal(restored.expiresAt,info.expiresAt)
+    assert.equal(readFileSync(file).includes('rotated'),false)
+    assert.equal(replies.length,0)
+  } finally {
+    globalThis.fetch = http
+    await service.app.close()
+    rmSync(file,{force:true})
+    rmdirSync(directory)
+  }
+})
+
+test('短信登录透传上游错误码和原文，不返回其他响应字段',async () => {
+  const {app,call} = await local(false)
+  const message = 'Login failed (11)！请在 30 分钟后重试。'
+  globalThis.fetch = async () => Response.json({code:11,message,data:{private:'fixture'}})
+  try {
+    const response = await call('auth/login',{mobile:'13'+'0'.repeat(9),vercode:'000000'})
+    assert.deepEqual(await response.json(),{code:'11',message})
+  } finally {globalThis.fetch = http; await app.close()}
+})
+
+test('停用密码登录后拒绝密文和公钥请求',async () => {
+  const {app,call} = await local(false)
+  const mobile = '13'+'0'.repeat(9)
+  let requests = 0
+  globalThis.fetch = async () => { requests++; throw new Error('unexpected') }
+  try {
+    assert.equal((await call('auth/login-key',{mobile})).status,404)
+    assert.equal((await call('auth/login',{mobile,ciphertext:Buffer.alloc(128).toString('base64'),enKeyId:'42'})).status,400)
+    assert.equal(requests,0)
   } finally {globalThis.fetch = http; await app.close()}
 })

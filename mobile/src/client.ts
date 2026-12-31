@@ -2,7 +2,7 @@ import { ApiError, record, text, type Session } from './changan.ts'
 import type { Resource } from './readings.ts'
 
 export const gateway = import.meta.env.MODE === 'gateway'
-export type WebSession = { demo: boolean; expiresAt: number }
+export type WebSession = { demo: boolean; expiresAt: number; renewable?: boolean; loginDiagnostics?:Session['loginDiagnostics'] }
 export type Account = Session | WebSession
 
 export async function api<T>(path: string, body?: object): Promise<T> {
@@ -17,7 +17,7 @@ export async function api<T>(path: string, body?: object): Promise<T> {
     const result = await response.json().catch(() => null)
     if (!response.ok) {
       const error = record(result) ? result : {}
-      throw new ApiError(text(error.message) || '查询失败',response.status === 401 ? '2' : text(error.code))
+      throw new ApiError(text(error.message) || '查询失败',response.status === 401 && !path.startsWith('auth/') ? '2' : text(error.code))
     }
     if (result == null) throw new ApiError('车辆服务返回格式异常')
     return result

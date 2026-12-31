@@ -134,6 +134,7 @@ h2, h3, .title { font-size: 15px; line-height: 20px; font-weight: 600; }
 .subtitle [aria-hidden] { opacity: .4; flex: none; }
 .tools { flex: none; }
 main { padding: 8px 16px 0; }
+main.headerless { padding-top: calc(16px + var(--top)); }
 .topbar.home { padding-block:calc(var(--top) + 12px) 4px; }
 .topbar.home .tools { gap:4px; }
 .topbar.home .round { width:32px; height:32px; }
@@ -182,9 +183,6 @@ nav, .toast { position: fixed; bottom: calc(16px + var(--bottom)); left: 50%; tr
 nav .pill { display: grid; grid-template-columns: repeat(4, 1fr); padding: 4px 8px; gap: 4px; }
 nav a { align-items: center; padding: 4px; border: 1px solid transparent; border-radius: 99px; color: var(--text); }
 .home .badge:not(.danger) .dot, .ok { color: var(--ok); }
-.login .segment button { flex: 1; min-width: 0; }
-.login .segment button { padding: 8px 0; }
-.login .segment { margin-bottom: 12px; }
 main.stack.gap16, .panel.stack.gap16 { gap: 12px; }
 nav a[aria-current] { color: var(--text); }
 nav a[aria-current] i { font-variation-settings: 'FILL' 1; }

@@ -1,6 +1,9 @@
-export type Session = { token: string; expiresAt: number; deviceId: string; vehicleReady?: boolean }
-export type LoginKey = { publicKey: string; enKeyId: string }
-export type EncryptedLogin = { ciphertext: string; enKeyId: string }
+export type Session = {
+  token: string; expiresAt: number; deviceId: string; vehicleReady?: boolean
+  refreshToken?: string; clientId?: string; accessExpiresAt?: number
+  loginDiagnostics?: { stageOne:string[]; userInfo?:string[]; reason:string }
+  persist?: () => void | Promise<void>
+}
 export type Vehicle = { id: string; name: string; plate: string; modelPlate?: string; trim: string; isNev: boolean; vinSuffix?: string }
 // 维保请求需要的车辆标识只随当前列表保存在内存，不进入页面数据或后端响应。
 export const maintenanceIds = new WeakMap<Vehicle,Record<string,string>>()
@@ -39,23 +42,92 @@ export function numberOf(value: unknown): number | null {
   return Number.isFinite(Number(value)) ? Number(value) : null
 }
 
-const passwordLoginPath = '/appauth/api/v2/user/sercret-login-solid'
+function loginMessage(data: Fields, params: Record<string,string>) {
+  let message = text(data.result_msg) || text(data.result_message) || text(data.error_description) ||
+    text(data.message) || text(data.msg) || text(data.errorMessage) || text(data.errorMsg) || text(data.error)
+  for (const value of [params.mobile,params.phone,params.vercode,params.password,params.deviceId,text(data.access_token),text(data.refresh_token),text(data.token)]) {
+    if (value) message = message.replaceAll(value,'***')
+  }
+  return message.replace(/\b1[3-9]\d{9}\b/g,'***').replace(/((?:password|access_token|refresh_token|token|vercode|authCode)\s*[:=]\s*)[^\s,，;]+/gi,'$1***')
+}
+
+const loginFields = ['code','success','message','msg','result_code','status_code','openid','token','access_token','accessToken',
+  'expires_in','expiresIn','refresh_token','refreshToken','client_id','clientId','refresh_expires_in','refreshExpiresIn','token_type','scope']
+
+function responseFields(outer:Fields) {
+  const fields = loginFields.filter(key=>Object.hasOwn(outer,key))
+  const inner = outer.data
+  if (record(inner)) fields.push(...loginFields.filter(key=>Object.hasOwn(inner,key)).map(key=>'data.'+key))
+  return fields
+}
+
+const refreshPath = '/cac/api/v1/oauth2/refresh_token'
+const refreshing = new WeakMap<Session,Promise<void>>()
+const readPosts = new Set([
+  '/app2/api/car/data','/appserver/api/index/getCarData','/appserver/api/cardata/getCarLocation',
+  '/app2/api/car-report/get-status','/app2/api/trajectory/status','/app2/api/v2/car/users-history',
+  '/appserver/api/carcheck/getCheckResult','/appserver/api/carcheck/getAllCheckItem',
+  '/dg/app/api/check/result','/dg/app/api/check/list','/dg/app/api/check/details',
+  '/appserver/api/information/pageReceiverInfo','/appserver/api/file/getMediaFilesByUserIdAndCarId',
+  '/app-apigw/vot-connect-conf-center/api/device/appGetCarConfFunc',
+  '/api/car/getControlInfoByTaskId','/api/car/getControlInfo',
+])
+
+async function renew(session: Session) {
+  const pending = refreshing.get(session)
+  if (pending) return pending
+  const {refreshToken,clientId} = session
+  if (!refreshToken || !clientId || session.expiresAt <= Date.now()) throw new ApiError('登录有效期已到，请重新登录','2')
+  const task = (async () => {
+    const data = await send('POST',refreshPath,{},undefined,false,{client_id:clientId,refresh_token:refreshToken})
+    if (!record(data)) throw new ApiError('续期响应格式异常','REFRESH_FAILED')
+    const token = text(data.access_token) || text(data.accessToken)
+    const seconds = numberOf(data.expires_in ?? data.expiresIn)
+    if (!token || !seconds || seconds < 0 || session.expiresAt <= Date.now()) throw new ApiError('未取得有效的续期信息','REFRESH_FAILED')
+    session.token = token
+    session.accessExpiresAt = Date.now()+seconds*1000
+    session.refreshToken = text(data.refresh_token) || text(data.refreshToken) || refreshToken
+    try { await session.persist?.() }
+    catch { throw new ApiError('无法加密保存续期信息，请重新登录','2') }
+  })()
+  refreshing.set(session,task)
+  try { await task } finally { refreshing.delete(session) }
+}
 
 export async function request(method: 'GET' | 'POST', path: string, params: Record<string, string>, session?: Session, isNev = false, form?: Record<string,string>, json?: Fields): Promise<unknown> {
-  const emptyForm = path === passwordLoginPath
+  const run = () => send(method,path,params,session,isNev,form,json)
+  if (!session?.refreshToken || !session.clientId) return run()
+  const pending = refreshing.get(session)
+  if (pending || (session.accessExpiresAt ?? session.expiresAt) <= Date.now()) {
+    await (pending ?? renew(session))
+    return run()
+  }
+  const original = session.token
+  try { return await run() } catch (error) {
+    if (!(error instanceof ApiError) || !['2','46000'].includes(error.code)) throw error
+    const active = refreshing.get(session)
+    if (active) await active
+    else if (session.token === original) await renew(session)
+    if (method !== 'GET' && !readPosts.has(path)) throw new ApiError('登录已续期，未重发操作，请先核实执行结果','CONTROL_UNKNOWN')
+    return run()
+  }
+}
+
+async function send(method: 'GET' | 'POST', path: string, params: Record<string, string>, session?: Session, isNev = false, form?: Record<string,string>, json?: Fields): Promise<unknown> {
+  const controlForm = form && session
   const encoded = form ? new URLSearchParams(form).toString() : undefined
-  const headers: Record<string, string> = { 'vcs-app-id': 'uni', 'Content-Type': emptyForm || form ? 'application/x-www-form-urlencoded' : 'application/json' }
+  const headers: Record<string, string> = { 'vcs-app-id': 'uni', 'Content-Type': form ? 'application/x-www-form-urlencoded' : 'application/json' }
   if (session) {
     if (session.expiresAt <= Date.now()) throw new ApiError('登录有效期已到，请重新登录', '2')
     headers['X-VCS-User-Token'] = session.token
-    Object.assign(params, { token: session.token, deviceId: session.deviceId, isNev: isNev ? '1' : '0' })
+    params = { ...params, token: session.token, deviceId: session.deviceId, isNev: isNev ? '1' : '0' }
   }
   const url = `https://m.iov.changan.com.cn${path}`
   let status: number, data: unknown
   try {
     if (typeof window === 'undefined') {
       const response = await fetch(`${url}?${new URLSearchParams(params)}`, {
-        method, headers, redirect: 'error', signal: AbortSignal.timeout(form ? 8000 : 15000), body: encoded ?? (emptyForm ? '' : method === 'POST' ? JSON.stringify(json ?? {}) : undefined),
+        method, headers, redirect: 'error', signal: AbortSignal.timeout(controlForm ? 8000 : 15000), body: encoded ?? (method === 'POST' ? JSON.stringify(json ?? {}) : undefined),
       })
       status = response.status
       data = await response.json().catch(() => null)
@@ -77,7 +149,7 @@ export async function request(method: 'GET' | 'POST', path: string, params: Reco
     } else {
       const { CapacitorHttp } = await import('@capacitor/core')
       const response = await CapacitorHttp.request({
-        method, url, params, headers, data: encoded ?? (emptyForm ? '' : method === 'POST' ? json ?? {} : undefined),
+        method, url, params, headers, data: encoded ?? (method === 'POST' ? json ?? {} : undefined),
         disableRedirects: true, connectTimeout: 15000, readTimeout: 15000, responseType: 'json',
       })
       status = response.status
@@ -85,9 +157,37 @@ export async function request(method: 'GET' | 'POST', path: string, params: Reco
     }
   } catch (cause) {
     const timeout = cause instanceof Error && /timeout|timed out/i.test(cause.name+' '+cause.message)
-    if (timeout) throw new ApiError('本地请求长安服务超时，请先核实车况，勿重复操作','NETWORK_TIMEOUT')
-    throw new ApiError(form ? '网络中断，请先核实车况，勿重复操作' : '请求未完成，请检查网络后重试','NETWORK_ERROR')
+    if (timeout) throw new ApiError(controlForm ? '本地请求长安服务超时，请先核实车况，勿重复操作' : '请求长安服务超时，请稍后重试','NETWORK_TIMEOUT')
+    throw new ApiError(controlForm ? '网络中断，请先核实车况，勿重复操作' : '请求未完成，请检查网络后重试','NETWORK_ERROR')
   }
+  if (path === refreshPath) {
+    const outer = record(data) ? data : {}
+    const inner = record(outer.data) ? outer.data : outer
+    const code = String(outer.code ?? '0')
+    if (status < 500 && status !== 429) {
+      if (code === '1005') throw new ApiError('账号已在其他设备登录，请重新登录','1005')
+      if (outer.error === 'invalid_grant' || inner.error === 'invalid_grant' || ['2','46000'].includes(code)) {
+        throw new ApiError('登录授权已失效，请重新登录','2')
+      }
+      if (status >= 200 && status < 300 && ['0','000000'].includes(code) && outer.success !== false && !outer.error && !inner.error && String(inner.result_code ?? 0)==='0') return inner
+    }
+    throw new ApiError('登录续期暂未成功，请稍后重试','REFRESH_FAILED')
+  }
+  if (!session && record(data)) {
+    const inner = record(data.data) ? data.data : {}
+    const outerFailure = status < 200 || status >= 300 || String(data.code) !== '0' || data.success === false
+    const result = String(inner.result_code ?? data.result_code ?? '0')
+    if (outerFailure || result !== '0') {
+      const fields = form ?? params
+      const outerMessage = loginMessage(data,fields)
+      const innerMessage = loginMessage(inner,fields)
+      const message = outerFailure ? outerMessage || innerMessage : innerMessage || (/^(成功|操作成功|success|ok)$/i.test(outerMessage) ? '' : outerMessage)
+      const code = String(outerFailure && data.code != null && String(data.code) !== '0' ? data.code : result !== '0' ? result : status)
+      const statusCode = String(inner.status_code ?? data.status_code ?? '')
+      throw new ApiError(message || (/^-?\d{1,6}$/.test(statusCode) ? 'status_code='+statusCode : '上游未返回错误说明'),code)
+    }
+  }
+  if (status === 401 && record(data) && String(data.code)==='1005') throw new ApiError('账号已在其他设备登录，请重新登录','1005')
   if (status === 401) throw new ApiError('长安服务拒绝认证（HTTP 401），请重新登录', '2')
   if (status === 403) throw new ApiError(session ? '暂无该车辆的查询权限' : '当前登录方式不可用，请使用短信验证码', '403')
   if (status === 429) throw new ApiError('操作频繁，请稍后再试')
@@ -95,11 +195,21 @@ export async function request(method: 'GET' | 'POST', path: string, params: Reco
   if (!record(data)) throw new ApiError('服务返回格式异常')
   const code = String(data.code ?? '')
   const protocolQuery = path === '/app-apigw/vot-api-server/api/product/getProtocolTypeByCarId'
-  if (status >= 200 && status < 300 && (code === '0' || (protocolQuery && code === '000000')) && data.success !== false) return 'data' in data ? data.data : data
+  if (status >= 200 && status < 300 && (code === '0' || (protocolQuery && code === '000000')) && data.success !== false) {
+    if (path === '/app2/api/v2/user/info' && session?.loginDiagnostics) session.loginDiagnostics.userInfo = responseFields(data)
+    if (path === '/app2/api/oauth2login/token/stageOne' && (!('data' in data) || record(data.data))) {
+      const inner = record(data.data) ? data.data : data
+      return { ...inner, stageFields:responseFields(data),
+        client_id:text(inner.client_id) || text(inner.clientId) || text(data.client_id) || text(data.clientId),
+        refresh_token:text(inner.refresh_token) || text(inner.refreshToken) || text(data.refresh_token) || text(data.refreshToken),
+        refresh_expires_in:inner.refresh_expires_in ?? inner.refreshExpiresIn ?? data.refresh_expires_in ?? data.refreshExpiresIn }
+    }
+    return 'data' in data ? data.data : data
+  }
   if (code === '2' || code === '46000') throw new ApiError('长安服务返回登录失效（'+code+'），请重新登录', code)
   if (code === '1005') throw new ApiError('账号已在其他设备登录，请重新登录', code)
-  if (form && code === '1004') throw new ApiError('长安要求额外短信验证，本次操作已停止', code)
-  if (form && code === '999') throw new ApiError('车辆有未完成的指令，请先核实车况', code)
+  if (controlForm && code === '1004') throw new ApiError('长安要求额外短信验证，本次操作已停止', code)
+  if (controlForm && code === '999') throw new ApiError('车辆有未完成的指令，请先核实车况', code)
   if (code === '40005') throw new ApiError(session ? '当前车型暂不支持该查询' : '当前登录方式不可用，请尝试短信验证码', code)
   if (code === '4' && session) throw new ApiError('当前账号无权查询该车辆信息', '403')
   const message = text(data.msg) || text(data.message)
@@ -119,40 +229,36 @@ export async function sendCode(mobile: string) {
   await request('POST', '/app2/api/user/login/code', { mobile })
 }
 
-export async function loginKey(mobile: string, deviceId: string): Promise<LoginKey> {
-  const data = await request('GET','/app2/api/security/key',{mobile,deviceId,isNev:'0'})
-  return parsePublicKey(data)
-}
-
-function parsePublicKey(data: unknown): LoginKey {
+function parsePublicKey(data: unknown) {
   const key = record(data) ? data.publicKey ?? data.key : data
   const publicKey = text(key).replace(/-----[A-Z ]+-----|\s/g,'')
   if (!/^[A-Za-z0-9+/]{160,1024}={0,2}$/.test(publicKey)) throw new ApiError('未获取到有效加密公钥')
-  const id = record(data) ? data.enKeyId ?? data.keyId : null
-  return { publicKey, enKeyId:id == null ? '1' : String(id) }
+  return publicKey
 }
 
-export async function login(mobile: string, credential: string | EncryptedLogin, deviceId: string): Promise<Session> {
-  const data = typeof credential === 'string'
-    ? await request('POST', '/app2/api/oauth2login/token/stageOne', { mobile, vercode:credential })
-    : await request('POST', passwordLoginPath, {
-        phone:mobile, password:credential.ciphertext, enKeyId:credential.enKeyId, refreshToken:'', deviceId, isNev:'0',
-      })
+export async function login(mobile: string, vercode: string, deviceId: string): Promise<Session> {
+  const data = await request('POST', '/app2/api/oauth2login/token/stageOne', { mobile, vercode })
   if (!record(data)) throw new ApiError('未获取到登录信息')
-  const token = text(data.access_token) || text(data.token)
-  const seconds = numberOf(data.expires_in)
-  const rejected = String(data.result_code ?? 0) !== '0'
-  if (rejected || !token || !seconds || seconds < 0) {
-    if (typeof credential !== 'string') throw new ApiError('密码登录未完成，请尝试验证码登录')
-    const codes = ['result_code','status_code'].filter(key => /^-?\d{1,6}$/.test(String(data[key] ?? '')))
-      .map(key => key+'='+data[key]).join('，')
-    const message = text(data.result_msg) || text(data.result_message) || text(data.error_description) || text(data.message) || text(data.msg)
-    const reason = /^[\u4e00-\u9fa5，。！、： ]{2,60}$/.test(message) && !message.includes('成功') ? message :
-      rejected ? '长安未通过短信登录验证' : !token ? '长安未签发登录令牌' : '长安未返回有效的登录期限'
-    throw new ApiError('登录失败：'+reason+(codes ? '（'+codes+'）' : ''),
-      rejected ? 'SMS_LOGIN_REJECTED' : !token ? 'SMS_TOKEN_MISSING' : 'SMS_EXPIRY_INVALID')
+  const token = text(data.access_token) || text(data.accessToken) || text(data.token)
+  const seconds = numberOf(data.expires_in ?? data.expiresIn)
+  if (!token || !seconds || seconds < 0) {
+    const message = loginMessage(data,{mobile,vercode})
+    throw new ApiError(message || (!token ? '登录失败：长安未签发登录令牌' : '登录失败：长安未返回有效的登录期限'),
+      !token ? 'SMS_TOKEN_MISSING' : 'SMS_EXPIRY_INVALID')
   }
-  return { token, expiresAt: Date.now() + seconds * 1000, deviceId }
+  const accessExpiresAt = Date.now() + seconds * 1000
+  const refreshToken = text(data.refresh_token) || text(data.refreshToken)
+  const clientId = text(data.client_id) || text(data.clientId)
+  const lifetime = numberOf(data.refresh_expires_in ?? data.refreshExpiresIn)
+  const refreshSeconds = lifetime ?? 7*86400
+  const missing = []
+  if (!refreshToken) missing.push('refresh_token')
+  if (!clientId) missing.push('client_id')
+  const reason = missing.length ? '未取得有效的 '+missing.join('、') : refreshSeconds <= seconds ?
+    (lifetime == null ? '本地 7 天续期上限未超过访问期限' : '续期有效期未超过访问期限') : ''
+  const loginDiagnostics = { stageOne:Array.isArray(data.stageFields) ? data.stageFields : [], reason }
+  if (reason) return { token, expiresAt:accessExpiresAt, deviceId, loginDiagnostics }
+  return { token, deviceId, clientId, refreshToken, accessExpiresAt, expiresAt:Date.now()+refreshSeconds*1000, loginDiagnostics }
 }
 
 // 部分车型的车联网会话由用户信息接口签发，老版本只返回第一阶段的登录会话。
@@ -162,11 +268,12 @@ export async function vehicleSession(session: Session): Promise<Session> {
     const info = await request('GET','/app2/api/v2/user/info',{},session)
     if (record(info) && text(info.token)) {
       const seconds = numberOf(info.expires_in)
-      const expiresAt = seconds && seconds > 0 ? Date.now() + seconds * 1000 : session.expiresAt
-      return { ...session, token:text(info.token), expiresAt, vehicleReady:true }
+      const expiresAt = seconds && seconds > 0 ? Date.now() + seconds * 1000 : session.accessExpiresAt ?? session.expiresAt
+      const lifetime = session.refreshToken ? {accessExpiresAt:expiresAt} : {expiresAt}
+      return { ...session, token:text(info.token), ...lifetime, vehicleReady:true }
     }
   } catch (error) {
-    if (!(error instanceof ApiError) || ['2','46000','1005','403'].includes(error.code)) throw error
+    if (!(error instanceof ApiError) || ['2','46000','1005','403','REFRESH_FAILED'].includes(error.code)) throw error
     return session
   }
   return { ...session, vehicleReady:true }
@@ -303,7 +410,7 @@ export const vehicleCommands = [...windowCommands, ...pairedCommands.locked, ...
 
 export async function vehicleControlKey(session: Session, car: Vehicle) {
   const data = await request('GET','/app2/api/security/key',{},session,car.isNev)
-  return parsePublicKey(data).publicKey
+  return parsePublicKey(data)
 }
 
 function checkPinError(message:string) {

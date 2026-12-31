@@ -127,6 +127,69 @@ test('MQTT 只取车况分组，保留零值，忽略未知状态', async () => 
   assert.equal(data.electricRange, 125)
 })
 
+test('登录诊断只返回两阶段的已知字段名，分别识别缺失项和时长限制',async () => {
+  reply(0,{access_token:'fixture',expires_in:60,refreshToken:'private',unknown:'other'})
+  reply(0,{token:'vehicle',clientId:'other',name:'private'})
+  const account = await vehicleSession(await login('PHONE','SMS_CODE','DEVICE'))
+  assert.deepEqual(account.loginDiagnostics,{stageOne:['code','data.access_token','data.expires_in','data.refreshToken'],
+    userInfo:['code','data.token','data.clientId'],reason:'未取得有效的 client_id'})
+  reply(0,{token:'fixture',expires_in:60,client_id:'fixture'})
+  assert.equal((await login('PHONE','SMS_CODE','DEVICE')).loginDiagnostics?.reason,'未取得有效的 refresh_token')
+  reply(0,{token:'fixture',expires_in:60,client_id:'fixture',refresh_token:'private',refresh_expires_in:40})
+  assert.equal((await login('PHONE','SMS_CODE','DEVICE')).loginDiagnostics?.reason,'续期有效期未超过访问期限')
+})
+
+test('并发过期只刷新一次，轮换后各自重试且不修改入参', async () => {
+  responses.push(Response.json({code:0,clientId:'fixture-app',data:{access_token:'old',refreshToken:'fixture-refresh',expires_in:60}}))
+  const account = await login('PHONE','SMS_CODE','DEVICE')
+  const expiresAt = account.expiresAt
+  let saves = 0
+  account.persist = () => { saves++ }
+  const params = {carId:'7'}
+  reply(2)
+  reply(46000)
+  reply(0,{access_token:'new',refresh_token:'rotated',expires_in:120})
+  reply(0,'one')
+  reply(0,'two')
+  const results = await Promise.all([request('GET','/app2/api/car/data',params,account),request('POST','/app2/api/car/data',params,account)])
+  assert.deepEqual(results.sort(),['one','two'])
+  assert.deepEqual(params,{carId:'7'})
+  assert.equal(calls.length,6)
+  assert.equal(calls[3].path,'POST /cac/api/v1/oauth2/refresh_token')
+  assert.equal(calls[3].params.toString(),'')
+  assert.equal(calls[3].headers.has('X-VCS-User-Token'),false)
+  assert.equal(calls[3].body,'client_id=fixture-app&refresh_token=fixture-refresh')
+  assert.ok(calls.slice(4).every(call=>call.params.get('token')==='new'))
+  assert.equal(account.refreshToken,'rotated')
+  assert.equal(account.expiresAt,expiresAt)
+  assert.equal(saves,1)
+})
+
+test('续期网络错误不销毁授权，明确撤销才要求重登',async () => {
+  const account = {...session,accessExpiresAt:0,refreshToken:'fixture',clientId:'fixture-app'}
+  reply(2,null,503)
+  await assert.rejects(getVehicles(account),{code:'REFRESH_FAILED'})
+  responses.push(Response.json({error:'invalid_grant'},{status:400}))
+  await assert.rejects(getVehicles(account),{code:'2'})
+  assert.equal(calls.length,2)
+})
+
+test('不重发车控指令，互踢不刷新，重复拒绝不循环',async () => {
+  const account = {...session,refreshToken:'fixture',clientId:'fixture-app'}
+  reply(46000)
+  reply(0,{access_token:'new',expires_in:300})
+  await assert.rejects(request('POST','/app2/api/control/execute',{},account,false,{cmd:'fixture'}),{code:'CONTROL_UNKNOWN'})
+  assert.equal(calls.length,2)
+  reply(1005,null,401)
+  await assert.rejects(getVehicles(account),{code:'1005'})
+  assert.equal(calls.length,3)
+  reply(2)
+  reply(0,{access_token:'newer',expires_in:300})
+  reply(46000)
+  await assert.rejects(getVehicles(account),{code:'46000'})
+  assert.equal(calls.length,6)
+})
+
 test('车联网令牌使用自身有效期，缺失或无效时保留原期限', async () => {
   for (const seconds of [60, 7200]) {
     const start = Date.now()
@@ -153,11 +216,21 @@ test('会话过期、互踢、网络异常、服务异常都不跨接口重试',
   assert.equal(calls.length, 6)
 })
 
+test('短信登录保留上游 11 的数字、标点、长消息和非 2xx 错误', async () => {
+  const message = 'Login failed (11): 剩余 2 次，'+ '请稍后再试。'.repeat(12)
+  for (const status of [200,401,403,429,500]) {
+    responses.push(Response.json({code:11,message},{status}))
+    await assert.rejects(login('PHONE','SMS_CODE','DEVICE'),{code:'11',message})
+  }
+  reply(11,{errorMsg:'错误 11: PHONE SMS_CODE'})
+  await assert.rejects(login('PHONE','SMS_CODE','DEVICE'),{code:'11',message:'错误 11: *** ***'})
+})
+
 test('短信登录区分业务拒绝、缺少令牌和期限异常，不回传敏感内容', async () => {
   reply(0, {result_code:'1',status_code:3,result_msg:'请先完成账号注册'})
-  await assert.rejects(login('PHONE','SMS_CODE','DEVICE'), {code:'SMS_LOGIN_REJECTED',message:'登录失败：请先完成账号注册（result_code=1，status_code=3）'})
+  await assert.rejects(login('PHONE','SMS_CODE','DEVICE'), {code:'1',message:'请先完成账号注册'})
   reply(0, {result_code:0,status_code:'12345678901',message:'PHONE SMS_CODE'})
-  await assert.rejects(login('PHONE','SMS_CODE','DEVICE'), {code:'SMS_TOKEN_MISSING',message:'登录失败：长安未签发登录令牌（result_code=0）'})
+  await assert.rejects(login('PHONE','SMS_CODE','DEVICE'), {code:'SMS_TOKEN_MISSING',message:'*** ***'})
   reply(0, {access_token:'fixture',expires_in:0})
   await assert.rejects(login('PHONE','SMS_CODE','DEVICE'), {code:'SMS_EXPIRY_INVALID'})
   assert.equal(calls.length,3)

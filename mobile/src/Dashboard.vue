@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { ApiError, pairedCommands, vehicleCommands, windowCommands, type Condition, type Vehicle } from './changan.ts'
-import { LockOpen, Lock, CarFront, RefreshCw, MapIcon, LocateFixed, Wrench, ScanHeart, User, Power, Snowflake, BriefcaseBusiness, KeyRound, ChevronRight, Sun, MapPin, ShieldCheck, CircleCheck } from '@lucide/vue'
+import { LockOpen, Lock, CarFront, RefreshCw, MapIcon, User, Power, Snowflake, BriefcaseBusiness, KeyRound, ChevronRight, Sun, MapPin, ShieldCheck, CircleCheck } from '@lucide/vue'
 import { useRoute, useRouter } from 'vue-router'
 import type VehicleStage from './VehicleStage.vue'
 import { useReading } from './useReading.ts'
@@ -16,8 +16,8 @@ const router = useRouter()
 const preview = import.meta.env.MODE === 'h5' || props.demo
 const nav = [
   { id: 'home', label: '车控', icon: CarFront, action: RefreshCw, title: '刷新车况' },
-  { id: 'find', label: '寻车', icon: MapIcon, action: LocateFixed, title: '刷新定位' },
-  { id: 'service', label: '服务', icon: Wrench, action: ScanHeart, title: '全车体检' },
+  { id: 'find', label: '寻车', icon: MapIcon },
+  { id: 'climate', label: '空调', icon: Snowflake },
   { id: 'mine', label: '我的', icon: User, action: null, title: '' },
 ]
 const page = computed(() => nav.find(item => item.id === route.name) ?? nav[0])
@@ -187,8 +187,6 @@ const lockLabel = computed(() => car.value.locked == null ? '--' : car.value.loc
 const heading = computed(() => {
   const { name, trim } = props.vehicle
   switch (page.value.id) {
-    case 'find': return ['寻车与轨迹', parking.pending ? '定位中' : parking.value ? '定位在线' : '暂无定位', trim, parking.value?.updated || '暂无定位时间']
-    case 'service': return ['座舱与车况', preview ? '68 项正常' : '车况查询', trim, `电瓶 ${car.value.voltage ?? '--'}V${preview ? ' · 胎压均衡' : ''}`]
     case 'mine': return ['我的车辆', preview ? '已认证' : '已登录', preview && !electric.value ? '2021款 逸动 PLUS 旗舰版' : `${name} ${trim}`]
     default: return [name, lockLabel.value, trim, props.loading ? '更新中' : car.value.updated?.replace(/^\d{4}-/,'') || '暂无更新时间']
   }
@@ -256,7 +254,6 @@ function openRecord(kind:Resource) {
 }
 
 function refresh() {
-  if (page.value.id === 'service') return router.push('/scan')
   if (page.value.id === 'home') {
     confirmed.value = {}
     emit('refresh')
@@ -296,7 +293,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <header v-if="route.meta.tab" class="topbar between gap8" :class="[page.id,{ scrolled }]">
+  <header v-if="route.name === 'home' || route.name === 'mine'" class="topbar between gap8" :class="[page.id,{ scrolled }]">
     <div class="stack gap4 vehicle-title">
       <div class="row gap8">
         <h1><button aria-label="切换车辆" @click="router.push('/vehicles')">{{ heading[0] }}</button></h1>
@@ -311,9 +308,9 @@ onBeforeUnmount(() => {
       </div>
     </div>
     <div class="row gap8 tools">
-      <button v-if="page.id!=='home'" class="pill chip row gap4 label-sm" @click="openRecord('keyShares')"><KeyRound class="accent" :size="18" />{{ preview?'钥匙':'钥匙分享' }}</button>
-      <button v-if="page.action" class="pill round" :disabled="busy || (page.id === 'find' ? parking.pending : loading)" :aria-label="page.title" @click="refresh">
-        <component :is="page.action" :size="20" :class="{ spin: page.id === 'find' ? parking.pending : loading }" />
+      <button v-if="page.id==='mine'" class="pill chip row gap4 label-sm" @click="openRecord('keyShares')"><KeyRound class="accent" :size="18" />{{ preview?'钥匙':'钥匙分享' }}</button>
+      <button v-if="page.action" class="pill round" :disabled="busy || loading" :aria-label="page.title" @click="refresh">
+        <component :is="page.action" :size="20" :class="{ spin: loading }" />
       </button>
     </div>
   </header>
@@ -324,7 +321,6 @@ onBeforeUnmount(() => {
         @control="control" @notice="notice" />
       <component :is="Component" v-else-if="route.name === 'find'" :parking="parking" :month="month" :read="read" :electric="electric" :demo="preview"
         @notice="notice" @lights="control('lights')" @records="openRecord" @trip="(trip:Readings['trips'][number]) => { selectedTrip = trip; openRecord('trip') }" />
-      <component :is="Component" v-else-if="route.name === 'service'" :car="car" :vehicle="vehicle" :read="read" :preview="preview" :simulate="simulateModel" v-model="climate" @log="logAction" @records="openRecord" @notice="notice" />
       <component :is="Component" v-else-if="route.name === 'climate'" :key="climateRevision" v-model="climate" :preview="preview" :read="read" :car="data" :logs="logs" :busy="busy || loading" @operate="confirmClimate" @log="logAction" @notice="notice" />
       <component :is="Component" v-else-if="route.name === 'scan'" />
       <component :is="Component" v-else-if="route.name === 'controlHistory'" :logs="logs" :preview="preview" :storage-error="storageError" />

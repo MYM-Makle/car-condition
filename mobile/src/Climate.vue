@@ -43,11 +43,12 @@ function toggle(name:string) {
 </script>
 
 <template>
-  <main class="stack gap12">
+  <main class="stack gap12 headerless">
     <template v-if="!preview">
-      <section class="glass card stack gap8">
-        <div class="between"><h2 class="row gap4"><Snowflake :size="16" />座舱空调</h2><b>{{ car?.ac == null ? '状态未知' : car.ac ? '已开启' : '已关闭' }}</b></div>
-        <div class="between body-md"><span>设定温度 {{ car?.acTarget ?? '--' }}°C</span><span>风量 {{ car?.acFan ?? '--' }} 档</span></div>
+      <section class="glass panel stack gap12 climate-panel">
+        <div class="between"><h2 class="row gap4"><Snowflake :size="17" />车内温度</h2><span class="body-sm muted">车外 {{ car?.outside ?? '--' }}°C</span></div>
+        <div class="temperature"><strong>{{ car?.temperature ?? '--' }}</strong>°C</div>
+        <div class="between body-md"><span class="row gap4"><Thermometer :size="16" />设定 {{ car?.acTarget ?? '--' }}°C</span><span class="row gap4"><Wind :size="16" />风量 {{ car?.acFan ?? '--' }} 档</span></div>
         <small v-if="plans.value?.protocol==='TLV'">调温后先保存，再单独启动。启动空调可能启动发动机，关闭请使用官方应用。</small>
         <small v-else>仅支持查看当前车况和计划。</small>
       </section>
@@ -121,6 +122,9 @@ function toggle(name:string) {
 </template>
 
 <style scoped>
+.climate-panel { background:radial-gradient(ellipse at 50% 50%,var(--highlight),transparent 70%),var(--raised); }
+.temperature { text-align:center; font-size:20px; line-height:1.2; }
+.temperature strong { font-size:54px; letter-spacing:-2px; font-weight:500; margin-right:4px; }
 #climate-control:empty { display:none; }
 .air-adjust { margin:8px 0; text-align:center; }
 .thermo { padding:12px; border-radius:12px; border:1px solid var(--line); background:var(--raised); }

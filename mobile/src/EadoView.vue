@@ -7,7 +7,7 @@ import type { Condition } from './changan.ts'
 
 const props = defineProps<{ car: Partial<Condition>; plate?: string; slit?:boolean; inside: boolean; pose: number[]; flash: number; hazards: boolean; lockFlash: number }>()
 type Hotspot = { key: 'windows' | 'sunroof' | 'trunk'; left: number; top: number }
-const emit = defineEmits<{ ready: []; failed: []; rotate: []; cabinPoints: [{key:number; left:number; top:number}[]]; hotspots: [Hotspot[]]; part: ['doors' | 'trunk' | 'sunroof' | 'hood', number?] }>()
+const emit = defineEmits<{ failed: []; rotate: []; cabinPoints: [{key:number; left:number; top:number}[]]; hotspots: [Hotspot[]]; wheels: [{index:number; left:number; top:number}[]]; part: ['doors' | 'trunk' | 'sunroof' | 'hood', number?] }>()
 const anchors = new Map<string, T.Object3D>()
 const projected = new T.Vector3()
 const canvas = ref<HTMLCanvasElement>()
@@ -35,7 +35,17 @@ let frame = 0, last = 0, lightTimer = 0
 const headlights = { trigger: 0, next: 0, steps: 0, on: false, repeat: false }
 const indicators = { ...headlights }
 let dragging = false, moved = false, x = 0, y = 0
-let shown = false
+const vehicle = new T.Group()
+let arrivalStart: number | null = null
+
+function driveIn() {
+  if (!mixer || props.inside) return
+  aim(true)
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  arrivalStart = 0
+  emit('hotspots', [])
+  emit('wheels', [])
+}
 
 function animate() {
   if (frame || !mixer || !canvas.value || !canvas.value.clientWidth) return
@@ -49,7 +59,10 @@ function aim(reset: boolean) {
   else target.x += 360 * Math.round((orbit.x - yaw) / 360)
   animate()
 }
-watch(() => props.pose, (_, previous) => aim(previous.length !== props.pose.length))
+watch(() => props.pose, (_, previous) => {
+  arrivalStart = null
+  aim(previous.length !== props.pose.length)
+})
 watch(() => [props.car, props.slit, props.flash, props.hazards, props.lockFlash], animate)
 
 // 每次渲染至多推进一次亮灭，避免低帧率下跳过整次闪烁。
@@ -85,8 +98,9 @@ function drawParts(dt: number, now: number) {
     if (progress !== end) moving = true
   }
   mixer?.update(0)
-  const bright = blink(headlights, props.flash, 3, 280, now)
-  const yellow = blink(indicators, props.lockFlash, 2, 340, now, props.hazards)
+  const bright = blink(headlights, props.flash, 3, 280, now) || arrivalStart !== null
+  const yellow = blink(indicators, props.lockFlash, 2, 340, now, props.hazards) ||
+    (arrivalStart !== null && (now - arrivalStart) % 560 < 280)
   // 车静止时仅在下一次亮灭时重绘，避免持续双闪占满渲染帧。
   clearTimeout(lightTimer)
   if (!props.inside && (headlights.steps || indicators.steps)) {
@@ -112,6 +126,16 @@ function render(now: number) {
   if (!renderer || !canvas.value?.clientWidth) return
   const dt = Math.min(.2, (now-last)/1000)
   last = now
+  if (arrivalStart !== null || vehicle.position.x !== 0) {
+    if (arrivalStart === 0) arrivalStart = now
+    const elapsed = arrivalStart === null ? 1800 : now - arrivalStart
+    vehicle.position.x = 6.8 * Math.max(0, 1 - elapsed / 1550) ** 2
+    for (const side of sides) {
+      const wheel = anchors.get('Wheel'+side)
+      if (wheel) wheel.rotation.z = -vehicle.position.x / .338
+    }
+    if (elapsed >= 1800) arrivalStart = null
+  }
   const moving = drawParts(dt, now)
   const turning = target.distanceToSquared(orbit) > .001
   if (turning) orbit.lerp(target, 1 - Math.exp(-dt*8))
@@ -146,6 +170,10 @@ function render(now: number) {
     camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert()
   }
   renderer.render(props.inside ? interior : scene, camera)
+  if (arrivalStart !== null) {
+    animate()
+    return
+  }
   const { clientWidth, clientHeight } = canvas.value
   if (props.inside) {
     const points = []
@@ -172,13 +200,28 @@ function render(now: number) {
       points.push({ key, left, top })
     }
     emit('hotspots', points)
+    const wheels = []
+    for (const [index,name] of sides.entries()) {
+      const wheel = anchors.get('Wheel'+name)
+      if (!wheel || !name.endsWith(side) || Math.abs(camera.position.z) < 1.1) continue
+      wheel.localToWorld(projected.set(0,0,side === 'L' ? .115 : -.115)).project(camera)
+      const left = (1 + projected.x) * clientWidth / 2
+      const top = (1 - projected.y) * clientHeight / 2
+      if (left < 15 || left > clientWidth-15 || top < 15 || top > clientHeight-15) continue
+      wheels.push({ index, left, top })
+    }
+    emit('wheels',wheels)
   }
-  if (!shown) { shown = true; emit('ready') }
   if (moving || turning) animate()
 }
 
 function pointerDown(e: PointerEvent) {
   if (!e.isPrimary || !canvas.value) return
+  if (arrivalStart !== null) {
+    arrivalStart = null
+    animate()
+    return
+  }
   if (e.currentTarget === canvas.value) canvas.value.setPointerCapture(e.pointerId)
   dragging = true
   moved = false
@@ -206,7 +249,7 @@ function drag(e: PointerEvent) {
   target.copy(orbit)
   animate()
 }
-defineExpose({ pointerDown, drag, pointerUp })
+defineExpose({ pointerDown, drag, pointerUp, driveIn })
 function pointerUp(e: PointerEvent) {
   if (!dragging || !e.isPrimary) return
   dragging = false
@@ -332,7 +375,12 @@ onMounted(async () => {
     texture.colorSpace = T.SRGBColorSpace
     interior.add(new T.Mesh(new T.SphereGeometry(8,72,44).scale(-1,1,1),new T.MeshBasicMaterial({map:texture})))
     studio(renderer)
-    scene.add(model.scene)
+    scene.add(vehicle)
+    vehicle.add(model.scene)
+    for (const side of sides) {
+      const wheel = model.scene.getObjectByName('Wheel'+side)
+      if (wheel) anchors.set('Wheel'+side,wheel)
+    }
     for (const name of ['Sunroof','WindowFrontL','WindowFrontR','Trunk']) {
       const part = model.scene.getObjectByName(name)
       if (!part) continue
@@ -376,13 +424,13 @@ onMounted(async () => {
       const contact = new T.Mesh(new T.PlaneGeometry(1.4, .65), shade)
       contact.position.set(pos,0,.775*side)
       contact.rotation.x = -Math.PI/2
-      scene.add(contact)
+      vehicle.add(contact)
     }
     for (const pos of [-1, 0, 1]) {
       const pad = new T.Mesh(new T.PlaneGeometry(5.5,3.65),shade)
       pad.position.x = pos
       pad.rotation.x = -Math.PI / 2
-      scene.add(pad)
+      vehicle.add(pad)
     }
     observer = new ResizeObserver(() => {
       if (!el.clientWidth || !el.clientHeight) return
@@ -392,6 +440,7 @@ onMounted(async () => {
     })
     observer.observe(el)
     aim(true)
+    if (!props.inside && props.pose[0] === 50) driveIn()
   } catch {
     emit('failed')
   }

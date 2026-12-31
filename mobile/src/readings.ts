@@ -197,13 +197,15 @@ export const parsers = {
       return text(row.permName) || text(row.permissionName) || text(row.name) || text(row.code)
     }).filter(name => name && name.toLowerCase() !== 'success')
   },
-  location(value: unknown) {
+  location(value: unknown, requestedSystem = '') {
     const source = object(value)
     const row = record(source.location) ? source.location : source
     const coords = point(row)
     const address = text(row.address ?? row.addressName ?? row.locationAddress ?? row.formattedAddress ?? source.address)
     if (!coords && !address) throw new ApiError('暂无有效定位')
-    const system = text(row.coordType ?? row.mapType ?? row.coordinateType ?? source.coordType ?? source.mapType).replace(/[-_]/g, '').toUpperCase()
+    const declared = [row.coordType, row.coordinateType, source.coordType, source.coordinateType, row.mapType, source.mapType]
+      .map(value => text(value).trim()).find(Boolean)
+    const system = (declared || requestedSystem).replace(/[-_\s]/g, '').toUpperCase()
     const coordinate = ['GCJ02','GAODE','AMAP'].includes(system) ? 'gaode' : ['WGS84','GPS'].includes(system) ? 'wgs84' : ''
     return { coords, coordinate, address, updated: formatTime(row.locationTime ?? row.updateTime ?? row.gpsTime) }
   },
@@ -421,7 +423,9 @@ export async function readVehicle<K extends Resource>(session: Session, car: Veh
     case 'tracking': routes = [['POST','/app2/api/trajectory/status'],['GET','/app2/api/trajectory/status']]; break
     case 'detail': routes = [['GET','/app2/api/car/detail']]; break
     case 'permissions': routes = [['GET','/app2/api/car/perms'],['GET','/app2/api/v2/car/perms']]; break
-    case 'location': routes = [['GET','/app2/api/car/location'],['POST','/appserver/api/cardata/getCarLocation']]; break
+    case 'location':
+      params.mapType = 'GCJ02'
+      routes = [['GET','/app2/api/car/location'],['POST','/appserver/api/cardata/getCarLocation']]; break
     case 'trips':
       params.startDate = date.slice(0,7)+'-01'
       params.endDate = date
@@ -542,6 +546,7 @@ export async function readVehicle<K extends Resource>(session: Session, car: Veh
         routes.splice(index+1, routes.length, ['GET','/app2/api/car/detail'])
         continue
       }
+      if (name === 'location') return parsers.location(raw,params.mapType) as Readings[K]
       return parsers[name](raw) as Readings[K]
     } catch (e) {
       if (!(e instanceof ApiError)) throw e

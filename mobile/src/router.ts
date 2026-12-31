@@ -2,7 +2,6 @@ import { createRouter, createWebHashHistory } from 'vue-router'
 import Login from './Login.vue'
 import VehicleStage from './VehicleStage.vue'
 import FindCar from './FindCar.vue'
-import Services from './Services.vue'
 import Climate from './Climate.vue'
 import ControlHistory from './ControlHistory.vue'
 import Scan from './Scan.vue'
@@ -24,19 +23,19 @@ export const router = createRouter({
   history:createWebHashHistory(),
   routes:[
     {path:'/login',name:'login',component:Login,meta:{public:true}},
-    {path:'/login/pass',name:'pass',component:Login,meta:{public:true}},
+    {path:'/login/pass',redirect:'/login'},
     {path:'/register',name:'register',component:Login,meta:{public:true,title:'注册长安账号'}},
-    {path:'/login/reset',name:'reset',component:Login,meta:{public:true,title:'设置或找回密码'}},
+    {path:'/login/reset',redirect:'/login'},
     {path:'/home',name:'home',component:VehicleStage,meta:{tab:true}},
     {path:'/find',name:'find',component:FindCar,meta:{tab:true}},
-    {path:'/service',name:'service',component:Services,meta:{tab:true}},
+    {path:'/service',redirect:'/climate'},
     {path:'/scan',name:'scan',component:Scan,meta:{simulation:true,title:'3D 整车故障扫描'}},
-    {path:'/climate',name:'climate',component:Climate,meta:{title:'空调与备车计划'}},
+    {path:'/climate',name:'climate',component:Climate,meta:{tab:true}},
     {path:'/control-history',name:'controlHistory',component:ControlHistory,meta:{title:'操作历史'}},
     {path:'/mine',name:'mine',component:MyVehicle,meta:{tab:true}},
     {path:'/vehicles',name:'vehicles',component:VehicleList,meta:{title:'我的车辆'}},
     {path:'/vehicles/link',name:'linkVehicle',component:VehicleList,meta:{title:'绑定或接收车辆'}},
-    {path:'/account/security',name:'security',component:VehicleList,meta:{title:'修改或找回密码'}},
+    {path:'/account/security',name:'security',component:VehicleList,meta:{title:'本机车控码'}},
     {path:'/status',name:'status',component:ConditionPanel,meta:{title:'车辆状态'}},
     ...Object.entries(records).map(([name,title])=>({path:`/records/${name}`,name,component:RecordsPage,meta:{title,record:true}})),
     {path:'/:other(.*)*',redirect:'/home'},
@@ -46,7 +45,7 @@ export const router = createRouter({
 
 export function goBack() {
   const route = router.currentRoute.value
-  if (route.meta.tab || route.name === 'pass') return router.replace(route.name === 'pass' ? '/login' : '/home')
+  if (route.meta.tab) return router.replace('/home')
   if (history.state?.back) return router.back()
   if (route.name === 'linkVehicle') return router.replace('/vehicles')
   if (route.name === 'security') return router.replace('/mine')

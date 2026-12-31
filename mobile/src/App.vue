@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
+import { onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { router, goBack } from './router.ts'
 import { App as NativeApp } from '@capacitor/app'
@@ -25,10 +25,10 @@ const subtitles:Record<string,string> = {
   month:'行程与能耗分析', day:'行程与能耗分析', history:'保养周期与记录', diagnosis:'全车电子系统检测',
   scan:'动力 · 底盘 · 电器 · 全车电子透视', climate:'座舱状态 · 备车计划', messages:'车机生态 · 固件版本 · 远程相册',
 }
-const loginPath = computed(() => preview || demo.value ? '/login' : '/login/pass')
+const loginPath = '/login'
 const guard = router.beforeEach(to => {
   if (loading.value === 'start') return
-  if (!session.value && !to.meta.public) return loginPath.value
+  if (!session.value && !to.meta.public) return loginPath
   if (session.value && to.meta.public) return '/home'
   if (session.value && !current.value && !loading.value && !['vehicles','linkVehicle','security'].includes(String(to.name))) return '/vehicles'
 })
@@ -43,7 +43,7 @@ async function signOut(reason = '') {
   session.value = current.value = condition.value = undefined
   vehicles.value = []
   error.value = reason
-  void router.replace(loginPath.value)
+  void router.replace(loginPath)
   if (preview) return
   if (gateway) {
     loading.value = 'start'
@@ -183,6 +183,10 @@ async function load(car?: Vehicle) {
 
 function signedIn(value: Account) {
   session.value = value
+  if ('token' in value && value.refreshToken) value.persist = async () => {
+    if (session.value !== value) throw new ApiError('登录已失效','2')
+    await SecureStorage.setItem('session',JSON.stringify(value))
+  }
   if ('demo' in value) demo.value = value.demo
   if (route.meta.public) void router.replace('/home')
   void load()
@@ -212,7 +216,7 @@ onMounted(async () => {
       if (account.expiresAt > Date.now()) return signedIn(account)
     } catch { error.value = '无法连接车辆服务，请刷新页面重试' }
     loading.value = ''
-    if (!route.meta.public) void router.replace(loginPath.value)
+    if (!route.meta.public) void router.replace(loginPath)
     return
   }
   if (!Capacitor.isNativePlatform()) { loading.value = ''; void router.replace('/login'); return }
@@ -236,7 +240,7 @@ onMounted(async () => {
     error.value = cause instanceof ApiError ? cause.message : '无法恢复会话，请重新登录'
   }
   loading.value = ''
-  if (!route.meta.public) void router.replace(loginPath.value)
+  if (!route.meta.public) void router.replace(loginPath)
 })
 </script>
 
@@ -259,7 +263,7 @@ onMounted(async () => {
       <RouterView :notice="error" :demo="demo" @signed-in="signedIn" />
     </template>
     <RouterView v-else-if="session && ['vehicles','linkVehicle','security'].includes(String(route.name))" :current="current" :vehicles="vehicles" :loading="loading === 'list'" :error="current ? '' : error"
-      :demo="demo || !!preview" @select="select" @refresh="load()" @logout="signOut()" />
+      :diagnostics="session.loginDiagnostics" :renewable="'demo' in session ? !!session.renewable : !!session.refreshToken" :demo="demo || !!preview" @select="select" @refresh="load()" @logout="signOut()" />
     <div v-else-if="loading === 'list'" class="empty"><LoaderCircle class="spin" />正在获取车辆</div>
     <Dashboard v-if="session && current && !route.meta.public" :key="current.id" :vehicle="current" :data="condition" :loading="!!loading" :error="error" :read="read" :demo="demo"
       :expires-at="session.expiresAt" :simulate="simulate" :operate-vehicle="operateVehicle" @refresh="load(current)" />

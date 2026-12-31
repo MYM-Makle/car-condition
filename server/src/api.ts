@@ -7,7 +7,7 @@ import { BadRequestException, Body, Catch, Controller, ForbiddenException, Get, 
 import { NestFactory } from '@nestjs/core'
 import type { NestExpressApplication } from '@nestjs/platform-express'
 import type { NextFunction, Request, Response } from 'express'
-import { ApiError, executeVehicleCommand, vehicleControlKey, vehicleCommands, getCondition, getVehicles, login, loginKey, record, sendCode, vehicleSession, type Condition, type Session, type Vehicle } from '../../mobile/src/changan.ts'
+import { ApiError, executeVehicleCommand, vehicleControlKey, vehicleCommands, getCondition, getVehicles, login, record, sendCode, vehicleSession, type Condition, type Session, type Vehicle } from '../../mobile/src/changan.ts'
 import { climateAction, executeClimate, parsers, readVehicle, type Query as Filters, type Resource } from '../../mobile/src/readings.ts'
 
 type Account = { session: Session; vehicles: Vehicle[]; models: Map<string,Condition> }
@@ -32,7 +32,6 @@ class ApiErrors implements ExceptionFilter {
 class CarApi {
   private readonly activeControls = new Set<string>()
   private readonly controlRequests = new WeakMap<Account,{vehicle:Vehicle;command:string;until:number}>()
-  private readonly loginDeviceId = randomUUID().replaceAll('-','')
   private readonly accounts = new Map<string, Account>()
   private readonly cooldowns = new Map<string, number>()
   private readonly cookie: string
@@ -76,7 +75,12 @@ class CarApi {
       throw new HttpException('无法加密保存登录会话，请检查 Windows 用户存储',503)
     }
     res.cookie(this.cookie, id, { httpOnly: true, sameSite: 'strict', secure: req.secure, path: '/api', maxAge: session.expiresAt - Date.now() })
-    return { demo: this.demo, expiresAt: session.expiresAt }
+    return this.sessionInfo(session)
+  }
+
+  private sessionInfo(session:Session) {
+    return { demo:this.demo, expiresAt:session.expiresAt, ...(session.refreshToken && {renewable:true}),
+      ...(session.loginDiagnostics && {loginDiagnostics:session.loginDiagnostics}) }
   }
 
   private async authorized<T>(req: Request, read: (account: Account) => Promise<T>) {
@@ -87,6 +91,10 @@ class CarApi {
       throw new UnauthorizedException(account ? '登录有效期已到，请重新登录' : '本机服务未找到有效会话，请重新登录')
     }
     try {
+      account.session.persist = () => {
+        if (this.accounts.get(id) !== account) throw new UnauthorizedException()
+        this.persist()
+      }
       const data = await read(account)
       if (!this.accounts.has(id) || account.session.expiresAt <= Date.now()) throw new UnauthorizedException('登录已失效')
       return data
@@ -98,31 +106,18 @@ class CarApi {
 
   @Get('auth/session')
   session(@Req() req: Request) {
-    const expiresAt = this.accounts.get(this.id(req))?.session.expiresAt ?? 0
-    return { demo: this.demo, expiresAt: expiresAt > Date.now() ? expiresAt : 0 }
-  }
-
-  @Post('auth/login-key') @HttpCode(200)
-  async key(@Body() body:unknown) {
-    if (this.demo) throw new ForbiddenException('演示环境请使用体验登录')
-    if (!record(body) || typeof body.mobile !== 'string' || !/^1[3-9]\d{9}$/.test(body.mobile) || Object.keys(body).length !== 1) throw new BadRequestException('手机号格式错误')
-    this.limit('login-key',2000)
-    return loginKey(body.mobile,this.loginDeviceId)
+    const session = this.accounts.get(this.id(req))?.session
+    if (!session || session.expiresAt <= Date.now()) return {demo:this.demo,expiresAt:0}
+    return this.sessionInfo(session)
   }
 
   @Post('auth/login') @HttpCode(200)
   async login(@Req() req: Request, @Res({passthrough:true}) res: Response, @Body() body: unknown) {
     if (this.demo) return this.save(req,res,{token:'',deviceId:'',expiresAt:Date.now()+86400000})
     if (!record(body) || typeof body.mobile !== 'string' || !/^1[3-9]\d{9}$/.test(body.mobile)) throw new BadRequestException('手机号格式错误')
-    const count = Object.keys(body).length
-    const credential = count === 2 && typeof body.vercode === 'string' && /^\d{4,8}$/.test(body.vercode) ? body.vercode :
-      count === 3 && typeof body.enKeyId === 'string' && /^[\w-]{1,96}$/.test(body.enKeyId) && typeof body.ciphertext === 'string' &&
-      /^[A-Za-z0-9+/]{170,684}={0,2}$/.test(body.ciphertext) && [128,256,384,512].includes(Buffer.from(body.ciphertext,'base64').length)
-        ? { enKeyId:body.enKeyId, ciphertext:body.ciphertext } : null
-    if (!credential) throw new BadRequestException('登录参数错误')
+    if (Object.keys(body).length !== 2 || typeof body.vercode !== 'string' || !/^\d{4,8}$/.test(body.vercode)) throw new BadRequestException('登录参数错误')
     this.limit('login', 2000)
-    const deviceId = typeof credential === 'string' ? randomUUID().replaceAll('-','') : this.loginDeviceId
-    const session = await login(body.mobile,credential,deviceId)
+    const session = await login(body.mobile,body.vercode,randomUUID().replaceAll('-',''))
     return this.save(req,res,await vehicleSession(session))
   }
 
